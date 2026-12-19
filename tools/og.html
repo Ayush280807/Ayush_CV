@@ -1,70 +1,145 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>OG image source</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<html lang="en"><head><meta charset="utf-8"><title>og</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
-  body {
-    background:
-      radial-gradient(50% 70% at 82% 20%, rgba(57,255,136,.18), transparent 70%),
-      radial-gradient(40% 60% at 0% 100%, rgba(98,244,255,.08), transparent 70%),
-      #050706;
-    color: #e4f3ea; font-family: "Space Grotesk", sans-serif; position: relative;
-  }
-  .dots { position: absolute; inset: 0; background: radial-gradient(rgba(57,255,136,.16) 1.2px, transparent 1.6px) 0 0 / 30px 30px;
-    -webkit-mask-image: linear-gradient(90deg, #000 20%, transparent 85%); }
-  .wrap { position: absolute; left: 80px; top: 70px; bottom: 70px; width: 720px; display: flex; flex-direction: column; justify-content: space-between; }
-  .prompt { font: 700 24px/1 "JetBrains Mono", monospace; color: #39ff88; }
-  .prompt span { color: #a8bdb1; }
-  .caret { display: inline-block; width: 13px; height: 26px; margin-left: 6px; vertical-align: -4px; background: #39ff88; }
-  .cmd { font: 500 24px/1 "JetBrains Mono", monospace; color: #a8bdb1; margin-bottom: 14px; }
-  .cmd b { color: #39ff88; }
-  h1 { margin: 0; font: 700 112px/0.95 "Space Grotesk", sans-serif; letter-spacing: -.045em; text-shadow: 0 0 40px rgba(57,255,136,.25); }
-  p { margin: 22px 0 0; font: 500 36px/1.25 "Space Grotesk", sans-serif; color: #a8bdb1; }
-  p em { font-style: normal; color: #39ff88; }
-  .chips { display: flex; gap: 12px; flex-wrap: wrap; }
-  .chips span { font: 500 20px/1 "JetBrains Mono", monospace; padding: 12px 16px; border-radius: 10px; color: #39ff88; background: rgba(57,255,136,.07); border: 1px solid rgba(57,255,136,.25); }
-  .bot { position: absolute; right: 70px; top: 95px; width: 340px; height: 440px; }
-  .ring { position: absolute; right: 40px; top: 100px; width: 400px; height: 400px; border-radius: 50%; border: 1.5px solid rgba(57,255,136,.25); box-shadow: inset 0 0 80px rgba(57,255,136,.12); }
-</style>
-</head>
-<body>
-  <div class="dots"></div>
-  <div class="ring"></div>
-  <div class="wrap">
-    <div class="prompt">ayush@dev<span>:~$</span><i class="caret"></i></div>
-    <div>
-      <div class="cmd"><b>~$</b> whoami</div>
-      <h1>Ayush Shaw</h1>
-      <p>CSE student who ships in <em>code</em> &amp; <em>hardware</em>.</p>
-    </div>
-    <div class="chips"><span>#python</span><span>#applied-ai</span><span>#web-apps</span><span>#robotics</span></div>
+  body { background: radial-gradient(700px 500px at 85% 20%, rgba(56,189,248,.25), transparent 60%), radial-gradient(600px 500px at 10% 100%, rgba(99,102,241,.25), transparent 60%), #07090d; color: #e8eef6; font-family: "Space Grotesk", sans-serif; position: relative; }
+  .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(148,163,184,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.06) 1px, transparent 1px); background-size: 48px 48px; }
+  .copy { position: absolute; left: 80px; top: 120px; width: 700px; }
+  .eyebrow { font: 500 24px/1 "JetBrains Mono", monospace; color: #38bdf8; }
+  h1 { margin: 22px 0 0; font-size: 104px; line-height: 1; letter-spacing: -0.045em; }
+  h1 span { background: linear-gradient(120deg, #e0f2fe, #38bdf8 45%, #818cf8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  p { margin: 26px 0 0; font: 500 34px/1.3 "Space Grotesk", sans-serif; color: #aab5c4; }
+  .chips { display: flex; gap: 12px; margin-top: 34px; }
+  .chips span { font: 500 20px/1 "JetBrains Mono", monospace; padding: 12px 16px; border-radius: 12px; color: #7dd3fc; background: rgba(56,189,248,.1); border: 1px solid rgba(56,189,248,.3); }
+  .ayu { position: absolute; right: 70px; bottom: 30px; filter: drop-shadow(0 20px 30px rgba(0,0,0,.6)); }
+  .ayu [class^="m-"]:not(.m-smile), .a-mouths > *:not(.m-smile) { display: none; }
+  .a-shoe-accent { fill: none; stroke: #38bdf8; stroke-width: 2.4; stroke-linecap: round; }
+  .a-print { fill: none; stroke: #e0f2fe; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .a-string { fill: none; stroke: #e7edf5; stroke-width: 1.6; stroke-linecap: round; }
+  .a-sleeve { fill: none; stroke: #2563eb; stroke-width: 15; stroke-linecap: round; }
+  .a-brow { fill: none; stroke: #1d1416; stroke-width: 4.2; stroke-linecap: round; }
+  .a-lash { fill: none; stroke: #1a1113; stroke-width: 3; stroke-linecap: round; }
+  .a-nose { fill: none; stroke: #8f5a3c; stroke-width: 1.7; stroke-linecap: round; }
+  .a-lid { fill: #e3a882; }
+  .a-blush { opacity: .3; }
+  .a-strand { fill: none; stroke: #3d3033; stroke-width: 1.6; stroke-linecap: round; opacity: .8; }
+  .a-shadow { fill: rgba(56,189,248,.25); }
+</style></head>
+<body><div class="grid"></div>
+  <div class="copy">
+    <div class="eyebrow">B.Tech CSE (AI &amp; ML) · TBIT · MAKAUT</div>
+    <h1>Ayush <span>Shaw</span></h1>
+    <p>Developer · hardware builder · designer · guitarist. Portfolio &amp; CV, with A Y U as your guide.</p>
+    <div class="chips"><span>#python</span><span>#ai</span><span>#hardware</span><span>#web</span></div>
   </div>
-  <svg class="bot" viewBox="40 0 180 300" aria-hidden="true">
-    <defs>
-      <linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3832"/><stop offset="1" stop-color="#0f1512"/></linearGradient>
-      <linearGradient id="mh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0e1411"/><stop offset=".5" stop-color="#2a3731"/><stop offset="1" stop-color="#0e1411"/></linearGradient>
-      <radialGradient id="c" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#eafff3"/><stop offset=".35" stop-color="#39ff88"/><stop offset="1" stop-color="#0a5c34"/></radialGradient>
-      <filter id="g" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    </defs>
-    <g stroke="rgba(57,255,136,.3)" stroke-width="1.2">
-      <circle cx="72" cy="160" r="15" fill="url(#mh)"/><rect x="61" y="164" width="22" height="50" rx="10" fill="url(#m)"/>
-      <circle cx="188" cy="160" r="15" fill="url(#mh)"/><rect x="177" y="164" width="22" height="50" rx="10" fill="url(#m)"/>
-      <path d="M80 150 Q130 136 180 150 L172 236 Q130 254 88 236 Z" fill="url(#m)"/>
-      <rect x="116" y="126" width="28" height="22" rx="6" fill="url(#mh)"/>
-      <rect x="62" y="70" width="14" height="36" rx="6" fill="url(#mh)"/><rect x="184" y="70" width="14" height="36" rx="6" fill="url(#mh)"/>
-      <rect x="72" y="40" width="116" height="92" rx="38" fill="url(#m)"/>
-    </g>
-    <circle cx="130" cy="190" r="23" fill="none" stroke="#39ff88" stroke-opacity=".45" stroke-dasharray="4 5" stroke-width="1.4"/>
-    <circle cx="130" cy="190" r="14" fill="url(#c)" filter="url(#g)"/>
-    <line x1="130" y1="42" x2="130" y2="20" stroke="#4b5d54" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="130" cy="16" r="6" fill="#39ff88" filter="url(#g)"/>
-    <rect x="84" y="64" width="92" height="44" rx="22" fill="#030705" stroke="rgba(57,255,136,.5)" stroke-width="1.2"/>
-    <ellipse cx="112" cy="84" rx="7" ry="7" fill="#39ff88" filter="url(#g)"/>
-    <ellipse cx="148" cy="84" rx="7" ry="7" fill="#39ff88" filter="url(#g)"/>
-    <g fill="#39ff88" opacity=".7"><rect x="118" y="98" width="3" height="3" rx="1"/><rect x="123" y="98" width="3" height="3" rx="1"/><rect x="128.5" y="98" width="3" height="3" rx="1"/><rect x="134" y="98" width="3" height="3" rx="1"/><rect x="139" y="98" width="3" height="3" rx="1"/></g>
-  </svg>
-</body>
-</html>
+  <svg class="ayu" width="330" height="482" viewBox="0 4 200 292">
+                  <defs>
+                    <radialGradient id="ayu-skin" cx=".42" cy=".36" r=".75"><stop offset="0" stop-color="#f3c4a0"/><stop offset=".6" stop-color="#e0a57e"/><stop offset="1" stop-color="#c98962"/></radialGradient>
+                    <linearGradient id="ayu-hair" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#3b2b4a"/><stop offset=".5" stop-color="#1d1626"/><stop offset="1" stop-color="#0f0b15"/></linearGradient>
+                    <linearGradient id="ayu-hair-hi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c6cf0"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+                    <radialGradient id="ayu-iris" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#1e1b4b"/></radialGradient>
+                    <linearGradient id="ayu-hoodie" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#3730a3"/></linearGradient>
+                    <linearGradient id="ayu-pants" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2533"/><stop offset="1" stop-color="#121621"/></linearGradient>
+                    <clipPath id="ayu-clip-l"><ellipse cx="74" cy="106" rx="13" ry="15"/></clipPath>
+                    <clipPath id="ayu-clip-r"><ellipse cx="126" cy="106" rx="13" ry="15"/></clipPath>
+                  </defs>
+                  <ellipse class="a-shadow" cx="100" cy="287" rx="46" ry="5"/>
+                  <g class="a-root">
+                    <g class="a-leg" id="ayuLegL">
+                      <path d="M77 234 L79 270 L97 270 L99 234 Z" fill="url(#ayu-pants)"/>
+                      <path d="M79 262 L97 262" stroke="#38bdf8" stroke-width="2" opacity=".7"/>
+                      <path d="M70 271 Q70 262 82 262 L96 263 Q103 266 103 276 L66 278 Q63 273 70 271 Z" fill="#f1f5f9"/>
+                      <path d="M63 276 L105 276 Q107 284 100 285 L67 285 Q59 283 63 276 Z" fill="#fff" stroke="#cbd5e1"/>
+                      <path d="M74 269 Q86 264 98 268" class="a-shoe-accent"/>
+                    </g>
+                    <g class="a-leg" id="ayuLegR">
+                      <path d="M123 234 L121 270 L103 270 L101 234 Z" fill="url(#ayu-pants)"/>
+                      <path d="M121 262 L103 262" stroke="#38bdf8" stroke-width="2" opacity=".7"/>
+                      <path d="M130 271 Q130 262 118 262 L104 263 Q97 266 97 276 L134 278 Q137 273 130 271 Z" fill="#f1f5f9"/>
+                      <path d="M137 276 L95 276 Q93 284 100 285 L133 285 Q141 283 137 276 Z" fill="#fff" stroke="#cbd5e1"/>
+                      <path d="M126 269 Q114 264 102 268" class="a-shoe-accent"/>
+                    </g>
+                    <g class="a-upper">
+                      <g class="a-arm" id="ayuArmL">
+                        <path d="M68 184 L59 212" class="a-sleeve"/>
+                        <g id="ayuForeL">
+                          <path d="M59 212 L57 234" class="a-sleeve"/>
+                          <rect x="49" y="231" width="16" height="6" rx="2" fill="#0b1220" stroke="#38bdf8"/>
+                          <circle cx="57" cy="243" r="8.5" fill="url(#ayu-skin)"/>
+                        </g>
+                      </g>
+                      <g class="a-arm" id="ayuArmR">
+                        <path d="M132 184 L141 212" class="a-sleeve"/>
+                        <g id="ayuForeR">
+                          <path d="M141 212 L143 234" class="a-sleeve"/>
+                          <circle cx="143" cy="243" r="8.5" fill="url(#ayu-skin)"/>
+                        </g>
+                      </g>
+                      <path d="M64 178 Q100 160 136 178 L145 236 Q100 248 55 236 Z" fill="url(#ayu-hoodie)"/>
+                      <path d="M57 228 Q100 240 143 228 L145 238 Q100 250 55 238 Z" fill="#1e3a8a" opacity=".55"/>
+                      <path d="M80 214 Q100 210 120 214 L122 232 Q100 236 78 232 Z" fill="#000" opacity=".14"/>
+                      <path d="M92 190 l-5 5 5 5 M108 190 l5 5 -5 5 M103 187 l-6 16" class="a-print"/>
+                      <path d="M76 172 Q100 156 124 172 Q113 182 100 182 Q87 182 76 172 Z" fill="#1d4ed8"/>
+                      <path d="M92 180 Q91 192 90 204 M108 180 Q109 192 110 202" class="a-string"/>
+                      <rect x="90" y="150" width="20" height="22" rx="8" fill="#d39771"/>
+                      <g id="ayuHead">
+                        <path d="M28 102 C20 52 54 16 100 16 C146 16 180 52 172 102 C168 120 158 130 150 132 L50 132 C42 130 32 120 28 102 Z" fill="url(#ayu-hair)"/>
+                        <path d="M100 40 C140 40 164 64 164 100 C164 134 136 158 100 158 C64 158 36 134 36 100 C36 64 60 40 100 40 Z" fill="url(#ayu-skin)"/>
+                        <path d="M44 120 C54 146 76 157 100 158 C124 157 146 146 156 120 C146 140 124 150 100 150 C76 150 54 140 44 120 Z" fill="#b97753" opacity=".25"/>
+                        <g id="ayuFace">
+                          <ellipse cx="58" cy="128" rx="10" ry="5.5" fill="#f87171" class="a-blush"/>
+                          <ellipse cx="142" cy="128" rx="10" ry="5.5" fill="#f87171" class="a-blush"/>
+                          <path d="M61 82 Q73 75 87 80" class="a-brow a-brow-l"/>
+                          <path d="M113 80 Q127 75 139 82" class="a-brow a-brow-r"/>
+                          <g clip-path="url(#ayu-clip-l)">
+                            <ellipse cx="74" cy="106" rx="13" ry="15" fill="#fbfdff"/>
+                            <g class="a-iris" id="ayuIrisL">
+                              <circle cx="74" cy="107" r="10" fill="url(#ayu-iris)"/>
+                              <circle cx="74" cy="107" r="4.6" fill="#0b1020"/>
+                              <circle cx="78" cy="102" r="3" fill="#fff"/>
+                              <circle cx="70.5" cy="111" r="1.4" fill="#fff" opacity=".8"/>
+                            </g>
+                            <rect x="58" y="60" width="32" height="31" class="a-lid"/>
+                          </g>
+                          <g clip-path="url(#ayu-clip-r)">
+                            <ellipse cx="126" cy="106" rx="13" ry="15" fill="#fbfdff"/>
+                            <g class="a-iris" id="ayuIrisR">
+                              <circle cx="126" cy="107" r="10" fill="url(#ayu-iris)"/>
+                              <circle cx="126" cy="107" r="4.6" fill="#0b1020"/>
+                              <circle cx="130" cy="102" r="3" fill="#fff"/>
+                              <circle cx="122.5" cy="111" r="1.4" fill="#fff" opacity=".8"/>
+                            </g>
+                            <rect x="110" y="60" width="32" height="31" class="a-lid"/>
+                          </g>
+                          <path d="M60 101 Q66 88 77 90 Q84 91 88 98 M140 101 Q134 88 123 90 Q116 91 112 98" class="a-lash"/>
+                          <path d="M58 98 l-4 -3 M142 98 l4 -3" class="a-lash"/>
+                          <path d="M99 118 q-2.5 5 1.5 6.5" class="a-nose"/>
+                          <g class="a-mouths">
+                            <path class="m-neutral" d="M92 137 Q100 139 108 137"/>
+                            <g class="m-smile"><path d="M88 133 Q100 147 112 133 Q100 137 88 133 Z" fill="#7f1d1d"/><path d="M90.5 134 Q100 137.6 109.5 134 L108.6 136 Q100 139 91.4 136 Z" fill="#fff"/></g>
+                            <g class="m-grin"><path d="M84 131 Q100 154 116 131 Q100 136 84 131 Z" fill="#6b1515"/><path d="M87 132.2 Q100 136.6 113 132.2 L111.8 135 Q100 139 88.2 135 Z" fill="#fff"/><path d="M93 146 Q100 150 107 146 Q100 143 93 146 Z" fill="#f87171"/></g>
+                            <ellipse class="m-open" cx="100" cy="138" rx="6.5" ry="5.5" fill="#6b1515"/>
+                            <ellipse class="m-o" cx="100" cy="139" rx="4" ry="5.5" fill="#6b1515"/>
+                            <path class="m-smirk" d="M91 138 Q103 139 111 132"/>
+                          </g>
+                        </g>
+                        <g id="ayuHairFront">
+                          <path d="M34 100 C28 54 60 26 102 26 C146 26 172 54 166 100 C160 82 152 70 140 62 C134 76 118 82 100 74 C92 84 76 88 62 82 C54 88 42 94 34 100 Z" fill="url(#ayu-hair)"/>
+                          <path d="M44 64 L34 30 L58 44 L58 12 L80 34 L94 0 L108 30 L128 6 L130 36 L156 20 L150 48 L170 46 L158 68 Z" fill="url(#ayu-hair)"/>
+                          <path d="M94 2 L100 26 M128 8 L124 32 M58 14 L68 38" stroke="url(#ayu-hair-hi)" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+                          <path d="M100 74 C110 60 128 52 140 62 C128 58 114 62 100 74 Z" fill="url(#ayu-hair-hi)" opacity=".9"/>
+                          <path d="M64 50 C78 38 100 34 118 38 M60 64 C74 54 96 50 112 54" class="a-strand"/>
+                          <path d="M60 80 Q64 94 72 99 Q70 89 76 80 Z M80 78 Q84 92 92 95 Q90 86 96 77 Z" fill="#1d1626"/>
+                          <path d="M26 98 C18 24 182 24 174 98" fill="none" stroke="#0f172a" stroke-width="9" stroke-linecap="round"/>
+                          <path d="M26 98 C18 24 182 24 174 98" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+                          <rect x="14" y="82" width="24" height="38" rx="11" fill="#111827" stroke="#334155" stroke-width="2"/>
+                          <rect x="162" y="82" width="24" height="38" rx="11" fill="#111827" stroke="#334155" stroke-width="2"/>
+                          <circle cx="26" cy="101" r="3" class="a-earbud" fill="#38bdf8"/>
+                          <circle cx="174" cy="101" r="3" class="a-earbud" fill="#38bdf8"/>
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+</body></html>

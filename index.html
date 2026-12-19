@@ -3,27 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ayush Shaw · CSE Student, Builder of Software &amp; Hardware</title>
-  <meta name="description" content="Ayush Shaw is a B.Tech Computer Science and Engineering student at Techno Bengal Institute of Technology (MAKAUT) who builds software and hardware: Suryantra, PackSmart AI, Veridian Bank and a 1st-prize autonomous robotic car.">
+  <title>Ayush Shaw · Developer, Hardware Builder, Guitarist</title>
+  <meta name="description" content="Ayush Shaw: B.Tech CSE (AI &amp; ML) student at Techno Bengal Institute of Technology (MAKAUT) who builds software and hardware. Projects, education, achievements, interests, CV and contact, with A Y U, the site companion.">
   <meta name="author" content="Ayush Shaw">
-  <meta name="theme-color" content="#050706">
+  <meta name="theme-color" content="#07090d">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://ayush-shaw-cv.vercel.app/">
 
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="Ayush Shaw">
-  <meta property="og:title" content="Ayush Shaw · CSE Student, Builder of Software &amp; Hardware">
-  <meta property="og:description" content="Portfolio and CV: projects across software and hardware, education, skills, achievements, a playable guitar and a robot guide.">
+  <meta property="og:title" content="Ayush Shaw · Developer, Hardware Builder, Guitarist">
+  <meta property="og:description" content="B.Tech CSE (AI &amp; ML) student who builds software and hardware. Projects, education, achievements, interests and CV.">
   <meta property="og:url" content="https://ayush-shaw-cv.vercel.app/">
   <meta property="og:image" content="https://ayush-shaw-cv.vercel.app/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Ayush Shaw, Computer Science Engineering student. Portfolio and CV.">
+  <meta property="og:image:alt" content="Ayush Shaw, B.Tech CSE (AI and ML) student. Portfolio and CV, with the companion A Y U.">
   <meta property="profile:first_name" content="Ayush">
   <meta property="profile:last_name" content="Shaw">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ayush Shaw · CSE Student, Builder of Software &amp; Hardware">
-  <meta name="twitter:description" content="Portfolio and CV: projects, education, skills, achievements and a playable guitar.">
+  <meta name="twitter:title" content="Ayush Shaw · Developer, Hardware Builder, Guitarist">
+  <meta name="twitter:description" content="B.Tech CSE (AI &amp; ML) student who builds software and hardware.">
   <meta name="twitter:image" content="https://ayush-shaw-cv.vercel.app/assets/img/og.png">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -33,83 +33,73 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/ayu.css">
   <link rel="stylesheet" href="/assets/css/guitar.css">
   <script src="/assets/js/boot.js"></script>
   <script src="/assets/js/main.js" defer></script>
   <script src="/assets/js/guitar.js" defer></script>
-  <script src="/assets/js/guide.js" defer></script>
+  <script src="/assets/js/games.js" defer></script>
+  <script src="/assets/js/ayu.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Ayush Shaw",
     "url": "https://ayush-shaw-cv.vercel.app/",
-    "jobTitle": "B.Tech Computer Science and Engineering student",
+    "jobTitle": "B.Tech Computer Science and Engineering (AI & ML) student",
     "email": "mailto:ayushshaw280807@gmail.com",
     "address": { "@type": "PostalAddress", "addressRegion": "West Bengal", "addressCountry": "IN" },
     "affiliation": { "@type": "CollegeOrUniversity", "name": "Techno Bengal Institute of Technology" },
-    "knowsAbout": ["Python", "C++", "Java", "HTML", "Generative AI", "Hardware prototyping", "Robotics"],
-    "sameAs": ["https://www.linkedin.com/in/ayush-shaw-314b07389", "https://github.com/Ayush280807"]
+    "alumniOf": { "@type": "School", "name": "Grace Ling Liang English School, Kolkata" },
+    "knowsAbout": ["Python", "C++", "Java", "HTML", "Generative AI", "Prompt engineering", "Hardware prototyping", "Robotics", "Graphic design"],
+    "sameAs": [
+      "https://www.linkedin.com/in/ayush-shaw-314b07389/",
+      "https://github.com/Ayush280807",
+      "https://www.instagram.com/ayushyappss/",
+      "https://x.com/AyushSh50731018"
+    ]
   }
   </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Shared robot paint (gradients and glow), used by every robot drawing on the page -->
-  <svg class="svg-defs" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="rb-metal" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#2b3832"/><stop offset="1" stop-color="#0f1512"/>
-      </linearGradient>
-      <linearGradient id="rb-metal-h" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#0e1411"/><stop offset=".5" stop-color="#2a3731"/><stop offset="1" stop-color="#0e1411"/>
-      </linearGradient>
-      <radialGradient id="rb-core" cx=".5" cy=".5" r=".5">
-        <stop offset="0" stop-color="#eafff3"/><stop offset=".35" stop-color="#39ff88"/><stop offset="1" stop-color="#0a5c34"/>
-      </radialGradient>
-      <linearGradient id="rb-visor" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#07110c"/><stop offset="1" stop-color="#010302"/>
-      </linearGradient>
-      <filter id="rb-glow" x="-60%" y="-60%" width="220%" height="220%">
-        <feGaussianBlur stdDeviation="2.6" result="b"/>
-        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-      </filter>
-    </defs>
-  </svg>
-
-  <canvas class="net-canvas" aria-hidden="true"></canvas>
-  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="backdrop" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="beam"></div>
+    <div class="grid-lines"></div>
+    <div class="cursor-glow"></div>
+    <canvas class="net-canvas"></canvas>
+  </div>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Ayush Shaw, back to top">
-        <span class="brand-prompt" aria-hidden="true">ayush@dev</span><span class="brand-path" aria-hidden="true">:~$</span><span class="caret" aria-hidden="true"></span>
+      <a class="brand" href="#home" aria-label="Ayush Shaw, back to top">
+        <span class="brand-mark" aria-hidden="true">AS</span>
+        <span class="brand-name">Ayush Shaw</span>
       </a>
-
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <ul>
-          <li><a href="#about"><span class="nav-num">01</span>about</a></li>
-          <li><a href="#education"><span class="nav-num">02</span>education</a></li>
-          <li><a href="#skills"><span class="nav-num">03</span>skills</a></li>
-          <li><a href="#projects"><span class="nav-num">04</span>projects</a></li>
-          <li><a href="#achievements"><span class="nav-num">05</span>wins</a></li>
-          <li><a href="#guitar"><span class="nav-num">06</span>guitar</a></li>
-          <li><a href="#contact"><span class="nav-num">07</span>contact</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#interests">Interests</a></li>
+          <li><a href="#arcade">Arcade</a></li>
+          <li><a href="#resume">Resume</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
-        <a class="btn btn-sm btn-solid nav-cv" href="/cv/Ayush_Shaw_CV.pdf" download>
-          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
-          cv.pdf
-        </a>
       </nav>
-
       <div class="header-tools">
-        <button class="kbd-btn" type="button" data-open-palette aria-haspopup="dialog" aria-label="Jump to a section or action (Ctrl K)">
-          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/></svg>
-          <span class="kbd-btn-label">Jump to</span>
+        <button class="chip-btn" type="button" data-ayu-open aria-controls="ayuPanel" aria-label="Talk to A Y U, the site companion (Ctrl K)">
+          <span class="chip-dot" aria-hidden="true"></span>
+          <span class="chip-label">Ask A Y U</span>
           <kbd>Ctrl K</kbd>
         </button>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
@@ -121,713 +111,819 @@
     </div>
   </header>
 
-  <!-- Circuit rail: one trace that links every section -->
-  <nav class="rail" aria-label="Section progress">
-    <span class="rail-line" aria-hidden="true"><span class="rail-fill"></span></span>
-    <ol>
-      <li><a href="#top" data-rail="top"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">00 boot</span></a></li>
-      <li><a href="#about" data-rail="about"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">01 about</span></a></li>
-      <li><a href="#education" data-rail="education"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">02 education</span></a></li>
-      <li><a href="#skills" data-rail="skills"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">03 skills</span></a></li>
-      <li><a href="#projects" data-rail="projects"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">04 projects</span></a></li>
-      <li><a href="#achievements" data-rail="achievements"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">05 wins</span></a></li>
-      <li><a href="#guitar" data-rail="guitar"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">06 guitar</span></a></li>
-      <li><a href="#contact" data-rail="contact"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">07 contact</span></a></li>
-    </ol>
-  </nav>
-
   <main id="main">
-    <!-- 00 · Hero -->
-    <section class="hero" id="hero" data-section="top" aria-labelledby="hero-title">
+    <!-- Home -->
+    <section class="hero" id="home" data-section="home" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="status-chip reveal"><span class="pulse" aria-hidden="true"></span> online · open to internships, collabs &amp; hackathons</p>
-
-          <p class="hero-cmd reveal" aria-hidden="true"><span class="c-green">~$</span> whoami</p>
-          <h1 class="hero-title reveal" id="hero-title" aria-label="Ayush Shaw"><span class="scramble" data-text="Ayush Shaw" aria-hidden="true">Ayush Shaw</span></h1>
-          <p class="hero-headline reveal">CSE student who ships in <span class="hl">code</span> <span class="amp">&amp;</span> <span class="hl">hardware</span>.</p>
+          <p class="status reveal"><span class="pulse" aria-hidden="true"></span> Online · learning · open to internships, collabs, hackathons &amp; jam sessions</p>
+          <p class="eyebrow reveal">B.Tech CSE (AI &amp; ML) · Techno Bengal Institute of Technology</p>
+          <h1 class="hero-title reveal" id="hero-title">Ayush <span class="grad">Shaw</span></h1>
+          <p class="hero-roles reveal">Developer <i aria-hidden="true">·</i> Hardware builder <i aria-hidden="true">·</i> Designer <i aria-hidden="true">·</i> Guitarist</p>
           <p class="hero-intro reveal">
-            B.Tech Computer Science &amp; Engineering, 2nd year, 3rd semester at Techno Bengal Institute of Technology (MAKAUT).
-            I've built a banking platform with my team, two Smart India Hackathon 2026 projects, a Python management system,
-            and an autonomous robotic car that took 1st prize at our college TechFest.
+            I'm a 2nd-year, 3rd-semester student who builds both software and hardware: a paperless banking system with my friends,
+            two Smart India Hackathon 2026 projects, a Python repair-service system, and a robotic car that won 1st prize at our college TechFest.
+            I'm a fast learner who loves exploring new things and unlocking new skills.
           </p>
-
-          <ul class="tag-row reveal" aria-label="Technical interests">
-            <li>#software</li>
-            <li>#applied-ai</li>
-            <li>#web-apps</li>
-            <li>#hardware</li>
-            <li>#robotics</li>
-            <li>#python</li>
-          </ul>
-
           <div class="hero-actions reveal">
-            <a class="btn btn-solid" href="/cv/Ayush_Shaw_CV.pdf" download>
+            <a class="btn btn-primary" href="#projects">
+              View projects
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-glass" href="/cv/Ayush_Shaw_CV.pdf" download>
               <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
               Download CV
             </a>
-            <a class="btn btn-line" href="#projects">
-              View Projects
-              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
-            </a>
-            <div class="social-row">
-              <a class="icon-btn" href="https://www.linkedin.com/in/ayush-shaw-314b07389" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)">
-                <svg class="icon icon-fill" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.83v1.5h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v5.43h-4v-4.82c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.9h-4v-11Z"/></svg>
-              </a>
-              <a class="icon-btn" href="https://github.com/Ayush280807" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)">
-                <svg class="icon icon-fill" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-              </a>
-            </div>
+            <button class="btn btn-ghost" type="button" data-ayu-open aria-controls="ayuPanel">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/></svg>
+              Talk to A Y U
+            </button>
           </div>
-
-          <ul class="stat-row reveal">
-            <li><strong data-count="6">6</strong><span>projects shipped<br>or in progress</span></li>
-            <li><strong>1st</strong><span>prize at<br>college TechFest</span></li>
-            <li><strong data-count="7">7</strong><span>medals &amp; trophy<br>at Bits to Bytes</span></li>
-            <li><strong data-count="10" data-suffix="+">10+</strong><span>certificates<br>and counting</span></li>
+          <ul class="social-row reveal" aria-label="Social profiles">
+            <li><a class="social" href="https://www.linkedin.com/in/ayush-shaw-314b07389/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" data-ayu-hover="linkedin"><svg class="icon icon-fill" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.83v1.5h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v5.43h-4v-4.82c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.9h-4v-11Z"/></svg></a></li>
+            <li><a class="social" href="https://github.com/Ayush280807" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" data-ayu-hover="github"><svg class="icon icon-fill" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a></li>
+            <li><a class="social" href="https://www.instagram.com/ayushyappss/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)" data-ayu-hover="instagram"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></a></li>
+            <li><a class="social" href="https://x.com/AyushSh50731018" target="_blank" rel="noopener noreferrer" aria-label="X, formerly Twitter (opens in a new tab)" data-ayu-hover="x"><svg class="icon icon-fill" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.48 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3Zm-1.08 16.2h1.7L7.42 4.73H5.6l11.07 14.47Z"/></svg></a></li>
+            <li><a class="social" href="mailto:ayushshaw280807@gmail.com" aria-label="Email Ayush" data-ayu-hover="email"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg></a></li>
+          </ul>
+          <ul class="stat-row reveal" aria-label="Highlights">
+            <li><strong data-count="8.24" data-decimals="2">8.24</strong><span>YGPA, 1st year</span></li>
+            <li><strong data-count="6">6</strong><span>projects built or building</span></li>
+            <li><strong>1st</strong><span>prize, college TechFest</span></li>
+            <li><strong data-count="7">7</strong><span>medals &amp; trophy at Bits to Bytes</span></li>
           </ul>
         </div>
 
         <div class="hero-stage reveal">
+          <div class="stage-glow" aria-hidden="true"></div>
           <div class="stage-ring" aria-hidden="true"></div>
-          <div class="stage-hud" aria-hidden="true">
-            <span>unit: BIT-01</span><span>role: site guide</span><span>status: <b class="c-green">ready</b></span>
+          <div class="ayu-slot" id="ayuSlot">
+            <!-- A Y U, the site companion. One drawing: it lives here on load, then follows the visitor. -->
+            <div class="ayu-host" id="ayu" data-mode="hero" data-side="right">
+              <div class="ayu-bubble" id="ayuBubble" role="status" aria-live="polite" hidden>
+                <p class="ayu-bubble-name"><span class="pulse" aria-hidden="true"></span> A Y U</p>
+                <p class="ayu-bubble-text" id="ayuSay"></p>
+                <div class="ayu-bubble-actions" id="ayuActions"></div>
+                <div class="ayu-steps" id="ayuSteps" aria-hidden="true"></div>
+                <button class="ayu-bubble-close" type="button" id="ayuBubbleClose" aria-label="Close message">
+                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+              </div>
+              <button class="ayu-figure" type="button" id="ayuFigure" aria-label="A Y U, the site companion. Click to talk." aria-expanded="false" aria-controls="ayuPanel">
+                <svg class="ayu" id="ayuArt" viewBox="0 4 200 292" data-expr="smile" aria-hidden="true" focusable="false">
+                  <defs>
+                    <radialGradient id="ayu-skin" cx=".42" cy=".36" r=".75"><stop offset="0" stop-color="#f3c4a0"/><stop offset=".6" stop-color="#e0a57e"/><stop offset="1" stop-color="#c98962"/></radialGradient>
+                    <linearGradient id="ayu-hair" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#3b2b4a"/><stop offset=".5" stop-color="#1d1626"/><stop offset="1" stop-color="#0f0b15"/></linearGradient>
+                    <linearGradient id="ayu-hair-hi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c6cf0"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+                    <radialGradient id="ayu-iris" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#1e1b4b"/></radialGradient>
+                    <linearGradient id="ayu-hoodie" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#3730a3"/></linearGradient>
+                    <linearGradient id="ayu-pants" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2533"/><stop offset="1" stop-color="#121621"/></linearGradient>
+                    <clipPath id="ayu-clip-l"><ellipse cx="74" cy="106" rx="13" ry="15"/></clipPath>
+                    <clipPath id="ayu-clip-r"><ellipse cx="126" cy="106" rx="13" ry="15"/></clipPath>
+                  </defs>
+                  <ellipse class="a-shadow" cx="100" cy="287" rx="46" ry="5"/>
+                  <g class="a-root">
+                    <g class="a-leg" id="ayuLegL">
+                      <path d="M77 234 L79 270 L97 270 L99 234 Z" fill="url(#ayu-pants)"/>
+                      <path d="M79 262 L97 262" stroke="#38bdf8" stroke-width="2" opacity=".7"/>
+                      <path d="M70 271 Q70 262 82 262 L96 263 Q103 266 103 276 L66 278 Q63 273 70 271 Z" fill="#f1f5f9"/>
+                      <path d="M63 276 L105 276 Q107 284 100 285 L67 285 Q59 283 63 276 Z" fill="#fff" stroke="#cbd5e1"/>
+                      <path d="M74 269 Q86 264 98 268" class="a-shoe-accent"/>
+                    </g>
+                    <g class="a-leg" id="ayuLegR">
+                      <path d="M123 234 L121 270 L103 270 L101 234 Z" fill="url(#ayu-pants)"/>
+                      <path d="M121 262 L103 262" stroke="#38bdf8" stroke-width="2" opacity=".7"/>
+                      <path d="M130 271 Q130 262 118 262 L104 263 Q97 266 97 276 L134 278 Q137 273 130 271 Z" fill="#f1f5f9"/>
+                      <path d="M137 276 L95 276 Q93 284 100 285 L133 285 Q141 283 137 276 Z" fill="#fff" stroke="#cbd5e1"/>
+                      <path d="M126 269 Q114 264 102 268" class="a-shoe-accent"/>
+                    </g>
+                    <g class="a-upper">
+                      <g class="a-arm" id="ayuArmL">
+                        <path d="M68 184 L59 212" class="a-sleeve"/>
+                        <g id="ayuForeL">
+                          <path d="M59 212 L57 234" class="a-sleeve"/>
+                          <rect x="49" y="231" width="16" height="6" rx="2" fill="#0b1220" stroke="#38bdf8"/>
+                          <circle cx="57" cy="243" r="8.5" fill="url(#ayu-skin)"/>
+                        </g>
+                      </g>
+                      <g class="a-arm" id="ayuArmR">
+                        <path d="M132 184 L141 212" class="a-sleeve"/>
+                        <g id="ayuForeR">
+                          <path d="M141 212 L143 234" class="a-sleeve"/>
+                          <circle cx="143" cy="243" r="8.5" fill="url(#ayu-skin)"/>
+                        </g>
+                      </g>
+                      <path d="M64 178 Q100 160 136 178 L145 236 Q100 248 55 236 Z" fill="url(#ayu-hoodie)"/>
+                      <path d="M57 228 Q100 240 143 228 L145 238 Q100 250 55 238 Z" fill="#1e3a8a" opacity=".55"/>
+                      <path d="M80 214 Q100 210 120 214 L122 232 Q100 236 78 232 Z" fill="#000" opacity=".14"/>
+                      <path d="M92 190 l-5 5 5 5 M108 190 l5 5 -5 5 M103 187 l-6 16" class="a-print"/>
+                      <path d="M76 172 Q100 156 124 172 Q113 182 100 182 Q87 182 76 172 Z" fill="#1d4ed8"/>
+                      <path d="M92 180 Q91 192 90 204 M108 180 Q109 192 110 202" class="a-string"/>
+                      <rect x="90" y="150" width="20" height="22" rx="8" fill="#d39771"/>
+                      <g id="ayuHead">
+                        <path d="M28 102 C20 52 54 16 100 16 C146 16 180 52 172 102 C168 120 158 130 150 132 L50 132 C42 130 32 120 28 102 Z" fill="url(#ayu-hair)"/>
+                        <path d="M100 40 C140 40 164 64 164 100 C164 134 136 158 100 158 C64 158 36 134 36 100 C36 64 60 40 100 40 Z" fill="url(#ayu-skin)"/>
+                        <path d="M44 120 C54 146 76 157 100 158 C124 157 146 146 156 120 C146 140 124 150 100 150 C76 150 54 140 44 120 Z" fill="#b97753" opacity=".25"/>
+                        <g id="ayuFace">
+                          <ellipse cx="58" cy="128" rx="10" ry="5.5" fill="#f87171" class="a-blush"/>
+                          <ellipse cx="142" cy="128" rx="10" ry="5.5" fill="#f87171" class="a-blush"/>
+                          <path d="M61 82 Q73 75 87 80" class="a-brow a-brow-l"/>
+                          <path d="M113 80 Q127 75 139 82" class="a-brow a-brow-r"/>
+                          <g clip-path="url(#ayu-clip-l)">
+                            <ellipse cx="74" cy="106" rx="13" ry="15" fill="#fbfdff"/>
+                            <g class="a-iris" id="ayuIrisL">
+                              <circle cx="74" cy="107" r="10" fill="url(#ayu-iris)"/>
+                              <circle cx="74" cy="107" r="4.6" fill="#0b1020"/>
+                              <circle cx="78" cy="102" r="3" fill="#fff"/>
+                              <circle cx="70.5" cy="111" r="1.4" fill="#fff" opacity=".8"/>
+                            </g>
+                            <rect x="58" y="60" width="32" height="31" class="a-lid"/>
+                          </g>
+                          <g clip-path="url(#ayu-clip-r)">
+                            <ellipse cx="126" cy="106" rx="13" ry="15" fill="#fbfdff"/>
+                            <g class="a-iris" id="ayuIrisR">
+                              <circle cx="126" cy="107" r="10" fill="url(#ayu-iris)"/>
+                              <circle cx="126" cy="107" r="4.6" fill="#0b1020"/>
+                              <circle cx="130" cy="102" r="3" fill="#fff"/>
+                              <circle cx="122.5" cy="111" r="1.4" fill="#fff" opacity=".8"/>
+                            </g>
+                            <rect x="110" y="60" width="32" height="31" class="a-lid"/>
+                          </g>
+                          <path d="M60 101 Q66 88 77 90 Q84 91 88 98 M140 101 Q134 88 123 90 Q116 91 112 98" class="a-lash"/>
+                          <path d="M58 98 l-4 -3 M142 98 l4 -3" class="a-lash"/>
+                          <path d="M99 118 q-2.5 5 1.5 6.5" class="a-nose"/>
+                          <g class="a-mouths">
+                            <path class="m-neutral" d="M92 137 Q100 139 108 137"/>
+                            <g class="m-smile"><path d="M88 133 Q100 147 112 133 Q100 137 88 133 Z" fill="#7f1d1d"/><path d="M90.5 134 Q100 137.6 109.5 134 L108.6 136 Q100 139 91.4 136 Z" fill="#fff"/></g>
+                            <g class="m-grin"><path d="M84 131 Q100 154 116 131 Q100 136 84 131 Z" fill="#6b1515"/><path d="M87 132.2 Q100 136.6 113 132.2 L111.8 135 Q100 139 88.2 135 Z" fill="#fff"/><path d="M93 146 Q100 150 107 146 Q100 143 93 146 Z" fill="#f87171"/></g>
+                            <ellipse class="m-open" cx="100" cy="138" rx="6.5" ry="5.5" fill="#6b1515"/>
+                            <ellipse class="m-o" cx="100" cy="139" rx="4" ry="5.5" fill="#6b1515"/>
+                            <path class="m-smirk" d="M91 138 Q103 139 111 132"/>
+                          </g>
+                        </g>
+                        <g id="ayuHairFront">
+                          <path d="M34 100 C28 54 60 26 102 26 C146 26 172 54 166 100 C160 82 152 70 140 62 C134 76 118 82 100 74 C92 84 76 88 62 82 C54 88 42 94 34 100 Z" fill="url(#ayu-hair)"/>
+                          <path d="M44 64 L34 30 L58 44 L58 12 L80 34 L94 0 L108 30 L128 6 L130 36 L156 20 L150 48 L170 46 L158 68 Z" fill="url(#ayu-hair)"/>
+                          <path d="M94 2 L100 26 M128 8 L124 32 M58 14 L68 38" stroke="url(#ayu-hair-hi)" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+                          <path d="M100 74 C110 60 128 52 140 62 C128 58 114 62 100 74 Z" fill="url(#ayu-hair-hi)" opacity=".9"/>
+                          <path d="M64 50 C78 38 100 34 118 38 M60 64 C74 54 96 50 112 54" class="a-strand"/>
+                          <path d="M60 80 Q64 94 72 99 Q70 89 76 80 Z M80 78 Q84 92 92 95 Q90 86 96 77 Z" fill="#1d1626"/>
+                          <path d="M26 98 C18 24 182 24 174 98" fill="none" stroke="#0f172a" stroke-width="9" stroke-linecap="round"/>
+                          <path d="M26 98 C18 24 182 24 174 98" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+                          <rect x="14" y="82" width="24" height="38" rx="11" fill="#111827" stroke="#334155" stroke-width="2"/>
+                          <rect x="162" y="82" width="24" height="38" rx="11" fill="#111827" stroke="#334155" stroke-width="2"/>
+                          <circle cx="26" cy="101" r="3" class="a-earbud" fill="#38bdf8"/>
+                          <circle cx="174" cy="101" r="3" class="a-earbud" fill="#38bdf8"/>
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+              </button>
+            </div>
           </div>
-          <!-- Bit, the humanoid guide (full body) -->
-          <svg class="robot robot-full" viewBox="0 0 260 400" role="img" aria-label="Bit, a humanoid robot guide, waving">
-            <g class="rb-float">
-              <ellipse class="rb-shadow" cx="130" cy="388" rx="70" ry="8"/>
-              <g class="rb-legs">
-                <rect x="98" y="270" width="26" height="40" rx="11" fill="url(#rb-metal)"/>
-                <rect x="136" y="270" width="26" height="40" rx="11" fill="url(#rb-metal)"/>
-                <circle cx="111" cy="312" r="9" fill="url(#rb-metal-h)" class="rb-joint"/>
-                <circle cx="149" cy="312" r="9" fill="url(#rb-metal-h)" class="rb-joint"/>
-                <rect x="99" y="314" width="24" height="46" rx="10" fill="url(#rb-metal)"/>
-                <rect x="137" y="314" width="24" height="46" rx="10" fill="url(#rb-metal)"/>
-                <rect x="88" y="356" width="40" height="16" rx="8" fill="url(#rb-metal-h)" class="rb-plate"/>
-                <rect x="132" y="356" width="40" height="16" rx="8" fill="url(#rb-metal-h)" class="rb-plate"/>
-                <rect x="104" y="330" width="14" height="3" rx="1.5" class="rb-led"/>
-                <rect x="142" y="330" width="14" height="3" rx="1.5" class="rb-led"/>
-              </g>
-              <path d="M94 252 h72 l-7 24 h-58 z" fill="url(#rb-metal)" class="rb-plate"/>
-              <rect x="102" y="236" width="56" height="20" rx="7" fill="url(#rb-metal-h)"/>
-              <g class="rb-arm rb-arm-l">
-                <circle cx="72" cy="160" r="15" fill="url(#rb-metal-h)" class="rb-plate"/>
-                <rect x="61" y="164" width="22" height="50" rx="10" fill="url(#rb-metal)"/>
-                <circle cx="72" cy="216" r="8" fill="url(#rb-metal-h)" class="rb-joint"/>
-                <rect x="61" y="218" width="22" height="44" rx="10" fill="url(#rb-metal)"/>
-                <rect x="66" y="234" width="12" height="3" rx="1.5" class="rb-led"/>
-                <circle cx="72" cy="268" r="11" fill="url(#rb-metal-h)" class="rb-plate"/>
-              </g>
-              <g class="rb-arm rb-arm-r">
-                <circle cx="188" cy="160" r="15" fill="url(#rb-metal-h)" class="rb-plate"/>
-                <rect x="177" y="164" width="22" height="50" rx="10" fill="url(#rb-metal)"/>
-                <circle cx="188" cy="216" r="8" fill="url(#rb-metal-h)" class="rb-joint"/>
-                <rect x="177" y="218" width="22" height="44" rx="10" fill="url(#rb-metal)"/>
-                <rect x="182" y="234" width="12" height="3" rx="1.5" class="rb-led"/>
-                <circle cx="188" cy="268" r="11" fill="url(#rb-metal-h)" class="rb-plate"/>
-              </g>
-              <path d="M80 150 Q130 136 180 150 L172 236 Q130 254 88 236 Z" fill="url(#rb-metal)" class="rb-plate"/>
-              <path d="M98 168 h14 l6 6 M162 168 h-14 l-6 6 M104 214 h52" class="rb-trace"/>
-              <circle cx="130" cy="190" r="23" class="rb-ring"/>
-              <circle cx="130" cy="190" r="14" fill="url(#rb-core)" filter="url(#rb-glow)" class="rb-core"/>
-              <rect x="116" y="126" width="28" height="22" rx="6" fill="url(#rb-metal-h)"/>
-              <g class="rb-head">
-                <line x1="130" y1="42" x2="130" y2="20" class="rb-antenna-stem"/>
-                <circle cx="130" cy="16" r="6" class="rb-antenna" filter="url(#rb-glow)"/>
-                <rect x="62" y="70" width="14" height="36" rx="6" fill="url(#rb-metal-h)" class="rb-plate"/>
-                <rect x="184" y="70" width="14" height="36" rx="6" fill="url(#rb-metal-h)" class="rb-plate"/>
-                <rect x="72" y="40" width="116" height="92" rx="38" fill="url(#rb-metal)" class="rb-plate"/>
-                <path d="M92 52 Q130 40 168 52" class="rb-gloss"/>
-                <rect x="84" y="64" width="92" height="44" rx="22" fill="url(#rb-visor)" class="rb-visor"/>
-                <g class="rb-eyes">
-                  <ellipse class="rb-eye" cx="112" cy="84" rx="7" ry="7" filter="url(#rb-glow)"/>
-                  <ellipse class="rb-eye" cx="148" cy="84" rx="7" ry="7" filter="url(#rb-glow)"/>
-                </g>
-                <g class="rb-mouth">
-                  <rect x="118" y="98" width="3" height="3" rx="1"/><rect x="123" y="98" width="3" height="3" rx="1"/>
-                  <rect x="128.5" y="98" width="3" height="3" rx="1"/><rect x="134" y="98" width="3" height="3" rx="1"/>
-                  <rect x="139" y="98" width="3" height="3" rx="1"/>
-                </g>
-              </g>
-            </g>
-          </svg>
-          <p class="stage-caption" aria-hidden="true">// hi, I'm Bit. I'll show you around.</p>
+          <p class="stage-caption" aria-hidden="true">Meet <b>A Y U</b>, the companion who'll show you around.</p>
         </div>
       </div>
       <a class="scroll-cue" href="#about" aria-label="Scroll to About">
-        <span aria-hidden="true">scroll</span>
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14m0 0-6-6m6 6 6-6"/></svg>
       </a>
     </section>
 
-    <!-- 01 · About -->
+    <!-- About -->
     <section class="section" id="about" data-section="about" aria-labelledby="about-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="section-cmd"><span class="c-green">$</span> cat about.md</p>
-          <h2 id="about-title"><span class="sec-num">01.</span> About me</h2>
+          <p class="kicker"><span>01</span> About me</p>
+          <h2 id="about-title">The person behind the code.</h2>
         </header>
 
         <div class="about-grid">
-          <div class="about-copy reveal">
+          <div class="about-bio reveal">
             <p class="lead">
-              I'm a Computer Science and Engineering student at Techno Bengal Institute of Technology, affiliated to
-              Maulana Abul Kalam Azad University of Technology (MAKAUT), currently in my 2nd year and 3rd semester.
+              Hey! I'm Ayush Shaw, a B.Tech Computer Science &amp; Engineering (AI &amp; ML) student in my 2nd year, 3rd semester at
+              Techno Bengal Institute of Technology, under MAKAUT. I did my schooling at Grace Ling Liang English School, Kolkata.
             </p>
             <p>
-              I like building things end to end, in code and in hardware: a paperless banking platform with my team,
-              a solar agarbatti drying and packaging machine and a packaging assistant for Smart India Hackathon 2026,
-              a Python repair-shop management system, and an autonomous robotic car that took 1st prize at our college TechFest.
+              I build both software and hardware: from a banking system and AI apps to an agarbatti drying machine and a robotic car.
+              I'm a fast learner who loves exploring new things and unlocking new skills, whether that's a new language, a new tool, AI or hardware.
             </p>
             <p>
-              I'm a fast learner who loves exploring new things. I take both good and bad feedback, learn from it and keep improving,
-              and I'm at my best in teams, whether that's a hackathon, a college fest or a community event.
+              I take both good and bad feedback, learn from it and keep improving. I'm always ready to fix things, including myself.
+              I'm good at talking with people and coordinating teams, which is why I end up in hackathons, college fests and event committees.
             </p>
-
-            <div class="proc">
-              <div class="proc-head"><span>$ ps --roles</span><span class="muted">4 processes</span></div>
-              <ul>
-                <li><span class="proc-pid">GDG on Campus</span><span class="proc-cmd">rookie team member</span><span class="proc-state">active</span></li>
-                <li><span class="proc-pid">Campus Crew</span><span class="proc-cmd">campus ambassador</span><span class="proc-state">active</span></li>
-                <li><span class="proc-pid">Impulse 2026</span><span class="proc-cmd">core committee &amp; graphic designer</span><span class="proc-state">done</span></li>
-                <li><span class="proc-pid">School events team</span><span class="proc-cmd">planned and ran school events</span><span class="proc-state">done</span></li>
-              </ul>
-            </div>
+            <p>
+              Outside tech I'm a guitarist, a gamer, a graphic designer, an occasional video editor, and I love reading knowledge books like
+              encyclopedias and visual dictionaries. I've been drawing since school and won many first prizes, I trained in karate and won a
+              district-level bronze, and in 2014–15 my school named me Best Overall Performer of the Year.
+            </p>
           </div>
 
-          <figure class="code-window reveal">
-            <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">ayush.js</span></div>
-<pre class="code"><code><span class="c-key">const</span> <span class="c-var">ayush</span> = {
-  name: <span class="c-str">"Ayush Shaw"</span>,
-  course: <span class="c-str">"B.Tech CSE · year 2 · sem 3"</span>,
-  college: <span class="c-str">"Techno Bengal Institute of Technology"</span>,
-  university: <span class="c-str">"MAKAUT"</span>,
-  languages: [<span class="c-str">"Python"</span>, <span class="c-str">"C++"</span>, <span class="c-str">"Java"</span>, <span class="c-str">"HTML"</span>],
-  builds: [<span class="c-str">"Suryantra"</span>, <span class="c-str">"PackSmart AI"</span>,
-           <span class="c-str">"Veridian Bank"</span>, <span class="c-str">"Robotic Car"</span>],
-  medals: { gold: <span class="c-num">3</span>, silver: <span class="c-num">2</span>, bronze: <span class="c-num">1</span>, trophy: <span class="c-num">1</span> },
-  traits: [<span class="c-str">"fast learner"</span>, <span class="c-str">"explorer"</span>, <span class="c-str">"open to feedback"</span>],
-  now: { building: <span class="c-str">"Guardian Glove"</span>, studying: <span class="c-str">"semester 3"</span> },
-  <span class="c-fn">next</span>() {
-    <span class="c-key">return</span> [<span class="c-str">"new skills"</span>, <span class="c-str">"internships"</span>, <span class="c-str">"dream job"</span>];
-  },
-};</code></pre>
-            <figcaption class="sr-only">A summary of Ayush written as a JavaScript object.</figcaption>
-          </figure>
+          <aside class="about-side reveal" aria-label="Quick facts">
+            <div class="glass card-facts">
+              <h3 class="mini-title">Quick facts</h3>
+              <dl class="facts">
+                <div><dt>Course</dt><dd>B.Tech CSE (AI &amp; ML), year 2, semester 3</dd></div>
+                <div><dt>College</dt><dd>Techno Bengal Institute of Technology · MAKAUT</dd></div>
+                <div><dt>School</dt><dd>Grace Ling Liang English School, Kolkata</dd></div>
+                <div><dt>Based in</dt><dd>West Bengal, India</dd></div>
+                <div><dt>Languages</dt><dd>Python · C++ · Java · HTML</dd></div>
+                <div><dt>Hunger</dt><dd>for knowledge</dd></div>
+                <div><dt>Curiosity</dt><dd>max</dd></div>
+                <div><dt>Building now</dt><dd>Guardian Glove</dd></div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+
+        <h3 class="sub-head reveal">Character</h3>
+        <ul class="trait-grid">
+          <li class="glass trait spot reveal"><span class="trait-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span><h4>Fast learner</h4><p>I pick up new things quickly and love exploring.</p></li>
+          <li class="glass trait spot reveal"><span class="trait-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span><h4>Explorer</h4><p>Always unlocking the next skill: languages, tools, AI and hardware.</p></li>
+          <li class="glass trait spot reveal"><span class="trait-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4"/></svg></span><h4>Open to feedback</h4><p>Good or bad, I take it, learn and improve. Always ready to fix things, including myself.</p></li>
+          <li class="glass trait spot reveal"><span class="trait-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg></span><h4>Builder</h4><p>Software and hardware, from banking apps to a prize-winning robotic car.</p></li>
+          <li class="glass trait spot reveal"><span class="trait-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/></svg></span><h4>Communicator</h4><p>Good at talking with people and coordinating teams.</p></li>
+          <li class="glass trait spot reveal"><span class="trait-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 14.3c.6-.2 1.3-.3 2-.3 3.3 0 6 2.7 6 6"/></svg></span><h4>Team player</h4><p>Hackathons, fests and team projects. From the school events team to a college fest core committee.</p></li>
+        </ul>
+
+        <div class="about-duo">
+          <div class="glass panel reveal">
+            <h3 class="mini-title">Roles &amp; communities</h3>
+            <ul class="role-list">
+              <li><b>GDG on Campus</b><span>Rookie Team member</span><em class="tag tag-live">active</em></li>
+              <li><b>Campus Crew</b><span>Campus Ambassador</span><em class="tag tag-live">active</em></li>
+              <li><b>Impulse 2026</b><span>Core committee &amp; graphic designer, college cultural fest</span><em class="tag">done</em></li>
+              <li><b>School events team</b><span>Helped plan and run school events</span><em class="tag">done</em></li>
+            </ul>
+          </div>
+          <div class="glass panel reveal">
+            <h3 class="mini-title">Where I'm headed</h3>
+            <ol class="goal-path">
+              <li class="is-now"><b>Now</b><span>Semester 3, and building the Guardian Glove</span></li>
+              <li><b>Next</b><span>Unlock new skills: new languages, tools, AI and hardware</span></li>
+              <li><b>Then</b><span>Land internships and learn from real-world work</span></li>
+              <li class="is-goal"><b>Final goal</b><span>My dream job (and keep playing guitar!)</span></li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 02 · Education -->
+    <!-- Education -->
     <section class="section" id="education" data-section="education" aria-labelledby="education-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="section-cmd"><span class="c-green">$</span> git log --education</p>
-          <h2 id="education-title"><span class="sec-num">02.</span> Education</h2>
-          <p class="section-lead">Consistent results through school, now deep into Computer Science and Engineering.</p>
+          <p class="kicker"><span>02</span> Education</p>
+          <h2 id="education-title">Academic journey.</h2>
+          <p class="section-lead">Consistent results from school to college, now specialising in AI &amp; ML.</p>
         </header>
 
-        <ol class="commit-log">
-          <li class="commit reveal">
-            <span class="commit-node is-head" aria-hidden="true"></span>
-            <article class="edu-card edu-now spot">
-              <div class="edu-main">
-                <p class="edu-ref"><span class="ref-head">HEAD → main</span> in progress</p>
-                <h3>B.Tech in Computer Science and Engineering (CSE)</h3>
-                <p class="edu-inst">Techno Bengal Institute of Technology</p>
-                <p class="edu-meta">Maulana Abul Kalam Azad University of Technology (MAKAUT), West Bengal</p>
+        <ol class="timeline">
+          <li class="tl-item reveal">
+            <span class="tl-node is-now" aria-hidden="true"></span>
+            <article class="glass edu-card edu-college spot">
+              <div class="edu-top">
+                <div>
+                  <p class="edu-when">B.Tech · in progress</p>
+                  <h3>B.Tech, Computer Science &amp; Engineering (AI &amp; ML)</h3>
+                  <p class="edu-where">Techno Bengal Institute of Technology · Maulana Abul Kalam Azad University of Technology (MAKAUT), West Bengal</p>
+                </div>
+                <div class="big-num" aria-label="YGPA 8.24 for the first year">
+                  <strong data-count="8.24" data-decimals="2">8.24</strong>
+                  <span>YGPA · 1st year</span>
+                </div>
               </div>
-              <div class="sem-meter" role="img" aria-label="Current standing: 2nd year, 3rd semester">
-                <span class="sem-value">sem 03</span>
-                <span class="sem-label">2nd year · ongoing</span>
-                <span class="sem-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on now"></i><i></i><i></i><i></i><i></i><i></i></span>
+              <div class="sgpa" role="img" aria-label="SGPA: semester 1, 8.86. Semester 2, 7.71. Semester 3 in progress.">
+                <div class="sgpa-row"><span class="sgpa-label">Semester 1</span><span class="sgpa-bar"><i class="v-886"></i></span><b>8.86</b></div>
+                <div class="sgpa-row"><span class="sgpa-label">Semester 2</span><span class="sgpa-bar"><i class="v-771"></i></span><b>7.71</b></div>
+                <div class="sgpa-row is-pending"><span class="sgpa-label">Semester 3</span><span class="sgpa-bar"><i class="pending"></i></span><b>ongoing</b></div>
               </div>
+              <p class="edu-note">SGPA out of 10. YGPA is the first year's grade point average as reported by the university.</p>
             </article>
           </li>
 
-          <li class="commit reveal">
-            <span class="commit-node" aria-hidden="true"></span>
-            <article class="edu-card spot">
-              <div class="edu-main">
-                <p class="edu-ref"><span class="ref-tag">tag: class-xii</span> higher secondary</p>
-                <h3>Class XII</h3>
-                <p class="edu-meta">Higher Secondary result</p>
+          <li class="tl-item reveal">
+            <span class="tl-node" aria-hidden="true"></span>
+            <article class="glass edu-card spot">
+              <div class="edu-top">
+                <div>
+                  <p class="edu-when">ISC (Class XII) · 2025</p>
+                  <h3>Class XII</h3>
+                  <p class="edu-where">Grace Ling Liang English School, Kolkata · CISCE</p>
+                </div>
+                <div class="ring" role="img" aria-label="Class XII overall: 90.25 percent">
+                  <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="52" pathLength="100"/><circle class="ring-value" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="90.25 200"/></svg>
+                  <span class="ring-num">90.25<small>%</small></span>
+                </div>
               </div>
-              <div class="score-ring" role="img" aria-label="Class XII result: 90.25 percent">
-                <svg viewBox="0 0 120 120" aria-hidden="true">
-                  <circle class="ring-track" cx="60" cy="60" r="52" pathLength="100"/>
-                  <circle class="ring-value" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="90.25 200"/>
-                </svg>
-                <span class="score-value">90.25<small>%</small></span>
-              </div>
+              <ul class="marks" aria-label="Class XII subject highlights">
+                <li><b>94</b><span>Mathematics</span></li>
+                <li><b>93</b><span>Hindi</span></li>
+                <li><b>92</b><span>Computer Science</span></li>
+              </ul>
             </article>
           </li>
 
-          <li class="commit reveal">
-            <span class="commit-node" aria-hidden="true"></span>
-            <article class="edu-card spot">
-              <div class="edu-main">
-                <p class="edu-ref"><span class="ref-tag">tag: class-x</span> secondary</p>
-                <h3>Class X</h3>
-                <p class="edu-meta">Secondary result</p>
+          <li class="tl-item reveal">
+            <span class="tl-node" aria-hidden="true"></span>
+            <article class="glass edu-card spot">
+              <div class="edu-top">
+                <div>
+                  <p class="edu-when">ICSE (Class X) · 2023</p>
+                  <h3>Class X</h3>
+                  <p class="edu-where">Grace Ling Liang English School, Kolkata · CISCE</p>
+                </div>
+                <div class="ring" role="img" aria-label="Class X overall: 90.4 percent">
+                  <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="52" pathLength="100"/><circle class="ring-value" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="90.4 200"/></svg>
+                  <span class="ring-num">90.4<small>%</small></span>
+                </div>
               </div>
-              <div class="score-ring" role="img" aria-label="Class X result: 90.4 percent">
-                <svg viewBox="0 0 120 120" aria-hidden="true">
-                  <circle class="ring-track" cx="60" cy="60" r="52" pathLength="100"/>
-                  <circle class="ring-value" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="90.4 200"/>
-                </svg>
-                <span class="score-value">90.4<small>%</small></span>
-              </div>
+              <ul class="marks" aria-label="Class X subject highlights">
+                <li class="is-perfect"><b>100<small>/100</small></b><span>Computer Applications</span></li>
+                <li><b>92</b><span>Hindi</span></li>
+                <li><b>92</b><span>Geography</span></li>
+                <li><b>90</b><span>Mathematics</span></li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="tl-item reveal">
+            <span class="tl-node" aria-hidden="true"></span>
+            <article class="glass edu-card edu-mini spot">
+              <p class="edu-when">School · 2014–15</p>
+              <h3>Best Overall Performer of the Year</h3>
+              <p class="edu-where">Grace Ling Liang English School</p>
             </article>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- 03 · Skills -->
+    <!-- Skills -->
     <section class="section" id="skills" data-section="skills" aria-labelledby="skills-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="section-cmd"><span class="c-green">$</span> code ./skills</p>
-          <h2 id="skills-title"><span class="sec-num">03.</span> Tech stack &amp; skills</h2>
-          <p class="section-lead">Grouped like files in an editor. Every note next to a skill comes from my own work or certificates.</p>
+          <p class="kicker"><span>03</span> Skills</p>
+          <h2 id="skills-title">What I work with.</h2>
+          <p class="section-lead">Each note comes from my own projects, roles or certificates.</p>
         </header>
 
-        <div class="editor reveal">
-          <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">skills · workspace</span></div>
-          <div class="editor-body">
-            <div class="editor-tabs" role="tablist" aria-label="Skill groups">
-              <button class="editor-tab" type="button" role="tab" id="tab-lang" aria-controls="panel-lang" aria-selected="true"><span class="ft ft-py" aria-hidden="true">py</span>languages.py</button>
-              <button class="editor-tab" type="button" role="tab" id="tab-ai" aria-controls="panel-ai" aria-selected="false" tabindex="-1"><span class="ft ft-ts" aria-hidden="true">ts</span>ai_and_apps.ts</button>
-              <button class="editor-tab" type="button" role="tab" id="tab-libs" aria-controls="panel-libs" aria-selected="false" tabindex="-1"><span class="ft ft-py" aria-hidden="true">py</span>python_libs.py</button>
-              <button class="editor-tab" type="button" role="tab" id="tab-hw" aria-controls="panel-hw" aria-selected="false" tabindex="-1"><span class="ft ft-ino" aria-hidden="true">ino</span>hardware.ino</button>
-              <button class="editor-tab" type="button" role="tab" id="tab-design" aria-controls="panel-design" aria-selected="false" tabindex="-1"><span class="ft ft-css" aria-hidden="true">css</span>design.css</button>
-              <button class="editor-tab" type="button" role="tab" id="tab-soft" aria-controls="panel-soft" aria-selected="false" tabindex="-1"><span class="ft ft-md" aria-hidden="true">md</span>soft_skills.md</button>
-            </div>
-
-            <div class="editor-panels">
-              <div class="editor-panel" role="tabpanel" id="panel-lang" aria-labelledby="tab-lang" tabindex="0">
-                <h3 class="panel-heading">Programming languages</h3>
-<pre class="code"><code><span class="c-com"># languages I write in</span>
-languages = {
-    <span class="c-str">"Python"</span>: <span class="c-str">"my go-to for scripts, AI tools and projects"</span>,
-    <span class="c-str">"C++"</span>:    <span class="c-str">"problem solving and core programming concepts"</span>,
-    <span class="c-str">"Java"</span>:   <span class="c-str">"object-oriented programming"</span>,
-    <span class="c-str">"HTML"</span>:   <span class="c-str">"building web pages"</span>,
-}</code></pre>
-                <ul class="chip-list" aria-label="Languages"><li>Python</li><li>C++</li><li>Java</li><li>HTML</li></ul>
-              </div>
-
-              <div class="editor-panel" role="tabpanel" id="panel-ai" aria-labelledby="tab-ai" tabindex="0" hidden>
-                <h3 class="panel-heading">AI &amp; app development</h3>
-<pre class="code"><code><span class="c-com">// learned through certificates and hackathon builds</span>
-<span class="c-key">export const</span> <span class="c-var">aiAndApps</span> = {
-  promptEngineering: <span class="c-str">"several prompt engineering certificates"</span>,
-  generativeAI: <span class="c-str">"Outskill GenAI Mastermind, be10X AI Tools workshop"</span>,
-  firebaseAndAI: <span class="c-str">"Building Production Apps with Firebase &amp; AI (GDG)"</span>,
-  pwa: <span class="c-str">"Progressive Web Apps for Beginners (Cursa)"</span>,
-};</code></pre>
-                <ul class="chip-list" aria-label="AI and app development"><li>Prompt Engineering</li><li>Generative AI</li><li>Firebase &amp; AI</li><li>Progressive Web Apps</li></ul>
-              </div>
-
-              <div class="editor-panel" role="tabpanel" id="panel-libs" aria-labelledby="tab-libs" tabindex="0" hidden>
-                <h3 class="panel-heading">Python libraries &amp; data</h3>
-<pre class="code"><code><span class="c-com"># used in my Electronics Repair Service Management System</span>
-<span class="c-key">import</span> tkinter      <span class="c-com"># desktop GUI</span>
-<span class="c-key">import</span> sqlite3      <span class="c-com"># database</span>
-<span class="c-key">import</span> numpy        <span class="c-com"># statistics and trends</span>
-<span class="c-key">import</span> matplotlib   <span class="c-com"># charts</span>
-<span class="c-key">import</span> csv          <span class="c-com"># data import and cleaning</span>
-<span class="c-key">import</span> unittest     <span class="c-com"># automated tests</span></code></pre>
-                <ul class="chip-list" aria-label="Python libraries"><li>Tkinter</li><li>SQLite</li><li>NumPy</li><li>Matplotlib</li><li>CSV processing</li><li>unittest</li></ul>
-              </div>
-
-              <div class="editor-panel" role="tabpanel" id="panel-hw" aria-labelledby="tab-hw" tabindex="0" hidden>
-                <h3 class="panel-heading">Hardware &amp; robotics</h3>
-<pre class="code"><code><span class="c-com">// hardware I've built or am building</span>
-<span class="c-key">void</span> <span class="c-fn">setup</span>() {
-  build(<span class="c-str">"Suryantra"</span>);        <span class="c-com">// solar agarbatti drying &amp; packaging machine</span>
-  build(<span class="c-str">"Robotic Car"</span>);      <span class="c-com">// autonomous prototype, 1st prize at TechFest</span>
-  build(<span class="c-str">"Guardian Glove"</span>);   <span class="c-com">// wearable safety glove, in progress</span>
-}</code></pre>
-                <ul class="chip-list" aria-label="Hardware"><li>Hardware prototyping</li><li>Robotics</li><li>Automation</li><li>Wearables</li></ul>
-              </div>
-
-              <div class="editor-panel" role="tabpanel" id="panel-design" aria-labelledby="tab-design" tabindex="0" hidden>
-                <h3 class="panel-heading">Design &amp; media</h3>
-<pre class="code"><code><span class="c-com">/* the creative side */</span>
-<span class="c-var">.graphic-design</span> { role: <span class="c-str">"graphic designer, Impulse 2026"</span>; }
-<span class="c-var">.video-editing</span>  { frequency: <span class="c-str">"now and then"</span>; }
-<span class="c-var">.drawing</span>        { since: <span class="c-str">"school"</span>; prizes: <span class="c-str">"many 1st prizes"</span>; }</code></pre>
-                <ul class="chip-list" aria-label="Design"><li>Graphic Design</li><li>Video Editing</li><li>Drawing</li></ul>
-              </div>
-
-              <div class="editor-panel" role="tabpanel" id="panel-soft" aria-labelledby="tab-soft" tabindex="0" hidden>
-                <h3 class="panel-heading">Professional skills</h3>
-<pre class="code"><code><span class="c-com">## how I work</span>
-- <b>Communication</b>: good at talking with people and coordinating teams
-- <b>Teamwork</b>: hackathons, fests and team projects
-- <b>Event management</b>: school events team, then Impulse 2026 core committee
-- <b>Fast learner</b>: I pick up new things quickly
-- <b>Open to feedback</b>: good or bad, I take it and improve</code></pre>
-                <ul class="chip-list" aria-label="Professional skills"><li>Communication</li><li>Teamwork</li><li>Event Management</li><li>Fast Learner</li><li>Open to Feedback</li></ul>
-              </div>
-            </div>
-          </div>
+        <div class="skill-grid">
+          <article class="glass skill-card spot reveal">
+            <h3><span class="sk-icon" aria-hidden="true">{ }</span> Programming languages</h3>
+            <ul class="skill-list">
+              <li><b>Python</b><span>My go-to language for scripts, AI tools and projects.</span></li>
+              <li><b>C++</b><span>Problem solving and core programming concepts.</span></li>
+              <li><b>Java</b><span>Object-oriented programming.</span></li>
+              <li><b>HTML</b><span>Building web pages.</span></li>
+            </ul>
+          </article>
+          <article class="glass skill-card spot reveal">
+            <h3><span class="sk-icon" aria-hidden="true">AI</span> AI &amp; app development</h3>
+            <ul class="skill-list">
+              <li><b>Prompt engineering</b><span>Several prompt engineering certificates.</span></li>
+              <li><b>Generative AI</b><span>Outskill GenAI Mastermind, be10X AI Tools workshop.</span></li>
+              <li><b>Firebase &amp; AI</b><span>Building production apps with Firebase &amp; AI (Google Developer Groups).</span></li>
+              <li><b>Progressive Web Apps</b><span>PWA for Beginners (Cursa).</span></li>
+            </ul>
+          </article>
+          <article class="glass skill-card spot reveal">
+            <h3><span class="sk-icon" aria-hidden="true">py</span> Python libraries &amp; data</h3>
+            <p class="skill-src">Used in my Electronics Repair Service Management System.</p>
+            <ul class="chips">
+              <li>Tkinter</li><li>SQLite</li><li>NumPy</li><li>Matplotlib</li><li>CSV processing</li><li>unittest</li>
+            </ul>
+          </article>
+          <article class="glass skill-card spot reveal">
+            <h3><span class="sk-icon" aria-hidden="true">⚙</span> Hardware &amp; robotics</h3>
+            <ul class="skill-list">
+              <li><b>Prototyping</b><span>Suryantra, a solar agarbatti drying &amp; packaging machine.</span></li>
+              <li><b>Robotics</b><span>Smart autonomous robotic car, 1st prize at TechFest.</span></li>
+              <li><b>Wearables</b><span>Guardian Glove, a safety glove for women (in progress).</span></li>
+            </ul>
+          </article>
+          <article class="glass skill-card spot reveal">
+            <h3><span class="sk-icon" aria-hidden="true">✎</span> Design &amp; media</h3>
+            <ul class="skill-list">
+              <li><b>Graphic design</b><span>Graphic designer for Impulse 2026.</span></li>
+              <li><b>Video editing</b><span>I edit videos now and then.</span></li>
+              <li><b>Drawing</b><span>Since school, with many 1st prizes.</span></li>
+            </ul>
+          </article>
+          <article class="glass skill-card spot reveal">
+            <h3><span class="sk-icon" aria-hidden="true">◎</span> Professional skills</h3>
+            <ul class="chips">
+              <li>Communication</li><li>Teamwork</li><li>Event management</li><li>Fast learner</li><li>Open to feedback</li><li>Team coordination</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 04 · Projects -->
+    <!-- Projects -->
     <section class="section" id="projects" data-section="projects" aria-labelledby="projects-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="section-cmd"><span class="c-green">$</span> ls ~/projects</p>
-          <h2 id="projects-title"><span class="sec-num">04.</span> Things I've built</h2>
-          <p class="section-lead">Software and hardware builds from hackathons, coursework, college fests and team projects.</p>
+          <p class="kicker"><span>04</span> Projects</p>
+          <h2 id="projects-title">Things I've built.</h2>
+          <p class="section-lead">Hardware, AI and software, from hackathons, coursework, college fests and team projects.</p>
         </header>
 
         <div class="project-grid">
-          <article class="project-card spot reveal">
-            <div class="browser">
-              <div class="browser-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">suryantra.base44.app</span></div>
-              <img src="/assets/img/projects/suryantra.webp" width="1280" height="740" loading="lazy" decoding="async" alt="Suryantra web app home page: smart solar-powered agarbatti drying and packaging, showing the process from solar panels to the finished product.">
-            </div>
+          <article class="glass project spot reveal" data-ayu-hover="project:Suryantra">
+            <figure class="shot"><img src="/assets/img/projects/suryantra.webp" width="1280" height="740" loading="lazy" decoding="async" alt="Suryantra web app home page: smart solar-powered agarbatti drying and packaging."></figure>
             <div class="project-body">
-              <div class="badge-row"><span class="badge badge-hw">● hardware</span><span class="badge">SIH 2026</span><span class="badge">automation</span></div>
+              <div class="tags"><span class="tag tag-hw">Hardware</span><span class="tag">SIH 2026</span><span class="tag">Automation</span></div>
               <h3>Suryantra</h3>
-              <p>My second hardware project: a solar-powered agarbatti (incense stick) drying and packaging machine built for Smart India Hackathon 2026, with a companion web app to control the machine hands-free.</p>
-              <ul class="feature-list">
-                <li>Controlled solar drying chamber in place of slow, weather-dependent open-air drying</li>
-                <li>Software control so the machine can be operated hands-free</li>
-                <li>Product site with an inquiry REST API and protected admin endpoints</li>
-              </ul>
-              <ul class="stack" aria-label="Technologies"><li>hardware</li><li>node.js</li><li>express</li><li>html/css/js</li></ul>
-              <div class="project-links">
-                <a class="link" href="https://suryantra.base44.app/" target="_blank" rel="noopener noreferrer">live ↗</a>
-                <a class="link" href="https://github.com/veridianbankin-maker/suryantra" target="_blank" rel="noopener noreferrer">source ↗</a>
+              <p>My 2nd hardware project: a solar-powered agarbatti (incense stick) drying and packaging machine built for Smart India Hackathon 2026. We also built a software version to control the machine hands-free.</p>
+              <ul class="tech" aria-label="Technologies"><li>Hardware</li><li>Node.js</li><li>Express</li><li>HTML/CSS/JS</li></ul>
+              <div class="links">
+                <a class="link" href="https://suryantra.base44.app/" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a>
+                <a class="link" href="https://github.com/veridianbankin-maker/suryantra" target="_blank" rel="noopener noreferrer">Repository <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </article>
 
-          <article class="project-card spot reveal">
-            <div class="browser">
-              <div class="browser-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">packsmart-ai.base44.app</span></div>
-              <img src="/assets/img/projects/packsmart-ai.webp" width="1280" height="740" loading="lazy" decoding="async" alt="PackSmart AI home page: autonomous food packaging intelligence with a packaging recommendation panel.">
-            </div>
+          <article class="glass project spot reveal" data-ayu-hover="project:PackSmart AI">
+            <figure class="shot"><img src="/assets/img/projects/packsmart-ai.webp" width="1280" height="740" loading="lazy" decoding="async" alt="PackSmart AI home page: food packaging intelligence with a recommendation panel."></figure>
             <div class="project-body">
-              <div class="badge-row"><span class="badge badge-live">● live</span><span class="badge">SIH 2026</span><span class="badge">AI</span></div>
+              <div class="tags"><span class="tag tag-live">Live</span><span class="tag">SIH 2026</span><span class="tag">AI</span></div>
               <h3>PackSmart AI</h3>
-              <p>An AI assistant for packaging. It answers packaging questions for different fruits, vegetables and foods and suggests suitable packaging. Built during Smart India Hackathon 2026 and still being improved.</p>
-              <ul class="feature-list">
-                <li>Commodity-specific packaging guidance for fruits, vegetables and foods</li>
-                <li>Conversational question answering for packaging decisions</li>
-                <li>Live web app, iterated on after the hackathon</li>
-              </ul>
-              <ul class="stack" aria-label="Technologies"><li>generative ai</li><li>web app</li></ul>
-              <div class="project-links">
-                <a class="link" href="https://packsmart-ai.base44.app/" target="_blank" rel="noopener noreferrer">live ↗</a>
+              <p>An AI assistant for packaging. It answers packaging questions for different fruits, vegetables and foods. Built during SIH 2026, and we're still improving it.</p>
+              <ul class="tech" aria-label="Technologies"><li>Generative AI</li><li>Web app</li></ul>
+              <div class="links">
+                <a class="link" href="https://packsmart-ai.base44.app/" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </article>
 
-          <article class="project-card spot reveal">
-            <div class="browser">
-              <div class="browser-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">veridian-bank.base44.app</span></div>
-              <img src="/assets/img/projects/veridian-bank.webp" width="1280" height="740" loading="lazy" decoding="async" alt="Veridian Bank home page with navigation, a digital banking banner and a quick services panel.">
-            </div>
+          <article class="glass project spot reveal" data-ayu-hover="project:Veridian Bank">
+            <figure class="shot"><img src="/assets/img/projects/veridian-bank.webp" width="1280" height="740" loading="lazy" decoding="async" alt="Veridian Bank home page with navigation, a digital banking banner and quick services."></figure>
             <div class="project-body">
-              <div class="badge-row"><span class="badge badge-live">● live</span><span class="badge">team project</span><span class="badge">fintech</span></div>
+              <div class="tags"><span class="tag tag-live">Live</span><span class="tag">Team project</span><span class="tag">FinTech</span></div>
               <h3>Veridian Bank</h3>
-              <p>A paperless digital banking platform built with my friends: accounts, transactions, loans and branches, with a strong focus on security and a virtual relationship manager for customers.</p>
-              <ul class="feature-list">
-                <li>Account opening, transactions, loans and branch management</li>
-                <li>Virtual relationship manager with chat and voice in English, Hindi and Hinglish</li>
-                <li>PostgreSQL backend with row-level security policies</li>
-              </ul>
-              <ul class="stack" aria-label="Technologies"><li>typescript</li><li>supabase</li><li>postgresql</li></ul>
-              <div class="project-links">
-                <a class="link" href="https://veridian-bank.base44.app/" target="_blank" rel="noopener noreferrer">live ↗</a>
-                <a class="link" href="https://github.com/veridianbankin-maker/veridian-bank" target="_blank" rel="noopener noreferrer">source ↗</a>
+              <p>A banking software system built with my friends: paperless, highly secured and packed with features, including accounts, transactions, loans and a virtual relationship manager in English, Hindi and Hinglish.</p>
+              <ul class="tech" aria-label="Technologies"><li>TypeScript</li><li>Supabase</li><li>PostgreSQL</li></ul>
+              <div class="links">
+                <a class="link" href="https://veridian-bank.base44.app/" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a>
+                <a class="link" href="https://github.com/veridianbankin-maker/veridian-bank" target="_blank" rel="noopener noreferrer">Repository <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </article>
 
-          <article class="project-card spot reveal">
-            <div class="browser">
-              <div class="browser-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">ersms · desktop app</span></div>
-              <img src="/assets/img/projects/ersms.webp" width="1366" height="676" loading="lazy" decoding="async" alt="Electronics Repair Service Management System dashboard with job totals, revenue by device, jobs by status, turnaround histogram and monthly trend charts.">
-            </div>
+          <article class="glass project spot reveal" data-ayu-hover="project:the repair system">
+            <figure class="shot"><img src="/assets/img/projects/ersms.webp" width="1366" height="676" loading="lazy" decoding="async" alt="Electronics Repair Service Management System dashboard with job totals and charts."></figure>
             <div class="project-body">
-              <div class="badge-row"><span class="badge badge-live">● shipped</span><span class="badge">college project</span><span class="badge">python</span></div>
+              <div class="tags"><span class="tag tag-live">Shipped</span><span class="tag">College project</span><span class="tag">Python</span></div>
               <h3>Electronics Repair Service Management System</h3>
-              <p>A Python application for an electronics repair centre that manages customers, repair requests and service records, from intake to billing and reporting.</p>
-              <ul class="feature-list">
-                <li>Tkinter window and text menu sharing one SQLite database</li>
-                <li>Automatic technician assignment, job workflow tracking and GST billing</li>
-                <li>CSV import with data cleaning, dashboard charts and written findings</li>
-                <li>Automated unit tests covering the core modules</li>
-              </ul>
-              <ul class="stack" aria-label="Technologies"><li>python</li><li>tkinter</li><li>sqlite</li><li>numpy</li><li>matplotlib</li></ul>
-              <div class="project-links">
-                <a class="link" href="https://github.com/Ayush280807/Electronics-Repair-Service-Management-System" target="_blank" rel="noopener noreferrer">source ↗</a>
+              <p>Manages repair requests, service records and customers for an electronics repair centre: technician assignment, job tracking, GST billing, CSV import, charts and automated tests.</p>
+              <ul class="tech" aria-label="Technologies"><li>Python</li><li>Tkinter</li><li>SQLite</li><li>NumPy</li><li>Matplotlib</li></ul>
+              <div class="links">
+                <a class="link" href="https://github.com/Ayush280807/Electronics-Repair-Service-Management-System" target="_blank" rel="noopener noreferrer">Repository <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </article>
 
-          <article class="project-card project-mini spot reveal">
-            <div class="mini-visual" aria-hidden="true">
+          <article class="glass project project-row spot reveal" data-ayu-hover="project:the robotic car">
+            <div class="project-art" aria-hidden="true">
               <svg viewBox="0 0 64 64"><path d="M14 38h36l-4-12a4 4 0 0 0-3.8-2.8H21.8A4 4 0 0 0 18 26l-4 12Zm-2 0h40v8H12zM20 46v4m24-4v4M24 23V16m16 7V16m-20 0h24"/><circle cx="22" cy="42" r="2"/><circle cx="42" cy="42" r="2"/></svg>
             </div>
             <div class="project-body">
-              <div class="badge-row"><span class="badge badge-prize">★ 1st prize · TechFest</span><span class="badge">robotics</span></div>
+              <div class="tags"><span class="tag tag-prize">1st Prize · TechFest</span><span class="tag">Robotics</span><span class="tag">Hardware</span></div>
               <h3>Smart Autonomous Robotic Car</h3>
-              <p>A prototype autonomous car my team built for our college TechFest. It won 1st prize and, with further development, could be adapted for many real-world uses.</p>
-              <ul class="stack" aria-label="Technologies"><li>robotics</li><li>hardware</li><li>team build</li></ul>
+              <p>A prototype autonomous car my team built for our college TechFest. It won 1st prize, and with more work it could be used in many places.</p>
+              <p class="no-links">No public repository or demo for this prototype.</p>
             </div>
           </article>
 
-          <article class="project-card project-mini spot reveal">
-            <div class="mini-visual mini-visual-alt" aria-hidden="true">
+          <article class="glass project project-row spot reveal" data-ayu-hover="project:Guardian Glove">
+            <div class="project-art project-art-alt" aria-hidden="true">
               <svg viewBox="0 0 64 64"><path d="M22 56V30l-4-8a3 3 0 0 1 5.3-2.8L27 26V12a3 3 0 0 1 6 0v12-15a3 3 0 0 1 6 0v15-12a3 3 0 0 1 6 0v14-9a3 3 0 0 1 6 0v19c0 8-5 15-12 15H22Z"/><path d="M30 42l4 4 8-8"/></svg>
             </div>
             <div class="project-body">
-              <div class="badge-row"><span class="badge badge-wip">◌ in progress</span><span class="badge">wearable</span><span class="badge">safety</span></div>
+              <div class="tags"><span class="tag tag-wip">In progress</span><span class="tag">Wearable</span><span class="tag">Women safety</span></div>
               <h3>Guardian Glove</h3>
-              <p>A wearable safety glove for women that I'm building right now. Details and source will be shared as the prototype matures.</p>
-              <ul class="stack" aria-label="Technologies"><li>wearable hardware</li><li>women safety</li></ul>
+              <p>A wearable safety glove for women. I'm building it right now; updates coming soon.</p>
+              <p class="no-links">Code and demo will be shared when the prototype is ready.</p>
             </div>
           </article>
         </div>
 
-        <p class="more reveal">
-          <a class="btn btn-line" href="https://github.com/Ayush280807" target="_blank" rel="noopener noreferrer">
-            <svg class="icon icon-fill" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-            more on github
-          </a>
+        <p class="center reveal">
+          <a class="btn btn-glass" href="https://github.com/Ayush280807" target="_blank" rel="noopener noreferrer">More on GitHub <span aria-hidden="true">↗</span></a>
         </p>
       </div>
     </section>
 
-    <!-- 05 · Achievements -->
+    <!-- Achievements -->
     <section class="section" id="achievements" data-section="achievements" aria-labelledby="achievements-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="section-cmd"><span class="c-green">$</span> tail achievements.log</p>
-          <h2 id="achievements-title"><span class="sec-num">05.</span> Wins &amp; certifications</h2>
-          <p class="section-lead">Results from hackathons, college fests, school and online learning.</p>
+          <p class="kicker"><span>05</span> Achievements</p>
+          <h2 id="achievements-title">Milestones so far.</h2>
+          <p class="section-lead">Prizes, results, roles and certificates from school to college.</p>
         </header>
 
-        <div class="wins-grid">
-          <article class="medal-board spot reveal">
-            <p class="board-title">Bits to Bytes 2K26 · college fest</p>
-            <p class="board-headline">Six medals and a trophy in a single fest.</p>
+        <div class="ach-top">
+          <article class="glass medal-board spot reveal">
+            <p class="mini-title">Bits to Bytes 2K26 · college fest</p>
+            <p class="board-head">Six medals and a trophy at one fest.</p>
             <ul class="medals">
-              <li class="medal m-gold"><strong data-count="3">3</strong><span>gold</span></li>
-              <li class="medal m-silver"><strong data-count="2">2</strong><span>silver</span></li>
-              <li class="medal m-bronze"><strong data-count="1">1</strong><span>bronze</span></li>
-              <li class="medal m-trophy"><strong data-count="1">1</strong><span>trophy</span></li>
+              <li class="m-gold"><strong data-count="3">3</strong><span>Gold</span></li>
+              <li class="m-silver"><strong data-count="2">2</strong><span>Silver</span></li>
+              <li class="m-bronze"><strong data-count="1">1</strong><span>Bronze</span></li>
+              <li class="m-trophy"><strong data-count="1">1</strong><span>Trophy</span></li>
             </ul>
           </article>
-
-          <div class="log-window reveal">
-            <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">achievements.log</span></div>
-            <ul class="log">
-              <li><span class="log-time">[TechFest]</span><span class="log-lvl lvl-win">WIN</span><span class="log-msg"><b>1st prize</b> · Smart Autonomous Robotic Car</span></li>
-              <li><span class="log-time">[2026]</span><span class="log-lvl lvl-win">WIN</span><span class="log-msg"><b>Bits to Bytes 2K26</b> · 3 gold, 2 silver, 1 bronze + trophy</span></li>
-              <li><span class="log-time">[2026]</span><span class="log-lvl lvl-info">BUILD</span><span class="log-msg"><b>Smart India Hackathon 2026</b> · Suryantra and PackSmart AI</span></li>
-              <li><span class="log-time">[2025]</span><span class="log-lvl lvl-win">WIN</span><span class="log-msg"><b>3rd place</b> · SIH 2025 internal hackathon, hardware track</span></li>
-              <li><span class="log-time">[2014–15]</span><span class="log-lvl lvl-win">WIN</span><span class="log-msg"><b>Best Overall Performer of the Year</b> · school</span></li>
-              <li><span class="log-time">[school]</span><span class="log-lvl lvl-win">WIN</span><span class="log-msg"><b>Bronze</b> · district-level karate competition</span></li>
-              <li><span class="log-time">[school]</span><span class="log-lvl lvl-win">WIN</span><span class="log-msg"><b>Many 1st prizes</b> · school drawing competitions</span></li>
-            </ul>
-          </div>
+          <ul class="ach-list">
+            <li class="glass ach spot reveal"><span class="ach-when">TechFest</span><b>1st Prize</b><span>Smart Autonomous Robotic Car, with my team.</span></li>
+            <li class="glass ach spot reveal"><span class="ach-when">2026</span><b>Smart India Hackathon 2026</b><span>Built Suryantra and PackSmart AI.</span></li>
+            <li class="glass ach spot reveal"><span class="ach-when">2025</span><b>3rd Place, SIH 2025 Internal Hackathon</b><span>Hardware section of the college round.</span></li>
+            <li class="glass ach spot reveal"><span class="ach-when">ICSE 2023</span><b>100/100 in Computer Applications</b><span>90.4% overall in Class X.</span></li>
+            <li class="glass ach spot reveal"><span class="ach-when">2014–15</span><b>Best Overall Performer of the Year</b><span>Named by my school.</span></li>
+            <li class="glass ach spot reveal"><span class="ach-when">School</span><b>Many 1st prizes in drawing</b><span>And a district-level karate bronze.</span></li>
+          </ul>
         </div>
 
-        <h3 class="sub-head reveal" id="certifications"><span class="c-green">›</span> certifications <span class="muted">(10)</span></h3>
+        <h3 class="sub-head reveal">Certificates <span class="muted">(10)</span></h3>
         <ul class="cert-grid">
-          <li class="cert spot reveal"><span class="cert-title">AI Tools &amp; Claude Workshop</span><span class="cert-issuer">be10X</span></li>
-          <li class="cert spot reveal"><span class="cert-title">Generative AI Mastermind</span><span class="cert-issuer">Outskill</span></li>
-          <li class="cert spot reveal"><span class="cert-title">Building Production Apps with Firebase &amp; AI</span><span class="cert-issuer">Google Developer Groups</span></li>
-          <li class="cert spot reveal"><span class="cert-title">Progressive Web Apps (PWA) for Beginners</span><span class="cert-issuer">Cursa</span></li>
-          <li class="cert spot reveal"><span class="cert-title">Prompt Engineering</span><span class="cert-issuer">Multiple courses</span></li>
-          <li class="cert spot reveal"><span class="cert-title">Python</span><span class="cert-issuer">Multiple courses</span></li>
-          <li class="cert spot reveal"><span class="cert-title">QuizOff 2026</span><span class="cert-issuer">Unstop</span></li>
-          <li class="cert spot reveal"><span class="cert-title">TechFest Certificate</span><span class="cert-issuer">College TechFest</span></li>
-          <li class="cert spot reveal"><span class="cert-title">SIH 2025 Internal Hackathon</span><span class="cert-issuer">College · hardware track</span></li>
-          <li class="cert spot reveal"><span class="cert-title">Workshops &amp; Seminars</span><span class="cert-issuer">College</span></li>
+          <li class="glass cert spot reveal"><b>AI Tools &amp; Claude Workshop</b><span>be10X</span></li>
+          <li class="glass cert spot reveal"><b>Generative AI Mastermind</b><span>Outskill</span></li>
+          <li class="glass cert spot reveal"><b>Building Production Apps with Firebase &amp; AI</b><span>Google Developer Groups</span></li>
+          <li class="glass cert spot reveal"><b>Progressive Web Apps (PWA) for Beginners</b><span>Cursa</span></li>
+          <li class="glass cert spot reveal"><b>Prompt Engineering</b><span>Multiple courses</span></li>
+          <li class="glass cert spot reveal"><b>Python</b><span>Multiple courses</span></li>
+          <li class="glass cert spot reveal"><b>QuizOff 2026</b><span>Unstop</span></li>
+          <li class="glass cert spot reveal"><b>TechFest Certificate</b><span>College TechFest</span></li>
+          <li class="glass cert spot reveal"><b>SIH 2025 Internal Hackathon</b><span>College · hardware track</span></li>
+          <li class="glass cert spot reveal"><b>Workshops &amp; Seminars</b><span>College</span></li>
         </ul>
       </div>
     </section>
 
-    <!-- 06 · Guitar -->
-    <section class="section" id="guitar" data-section="guitar" aria-labelledby="guitar-title">
+    <!-- Interests -->
+    <section class="section" id="interests" data-section="interests" aria-labelledby="interests-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="section-cmd"><span class="c-green">$</span> ./guitar --play</p>
-          <h2 id="guitar-title"><span class="sec-num">06.</span> Off the keyboard</h2>
-          <p class="section-lead">When I'm not coding, I'm playing. This is my acoustic guitar (dreadnought, 16 frets), the way you see it when I face you: body on the left, thick low E string on top. Hold a fret, then strum over the soundhole.</p>
-          <ul class="hobby-row" aria-label="Hobbies">
-            <li>guitar</li><li>gaming</li><li>reading encyclopedias</li><li>graphic design</li><li>video editing</li><li>drawing</li><li>karate</li>
-          </ul>
+          <p class="kicker"><span>06</span> Interests &amp; hobbies</p>
+          <h2 id="interests-title">Off the keyboard.</h2>
+          <p class="section-lead">The things that make me, me. Some of them won prizes; all of them keep me curious.</p>
         </header>
 
-        <p class="scroll-hint" aria-hidden="true">← swipe the guitar sideways →</p>
-        <div class="guitar-wrap reveal">
-          <!-- order: body | fretboard | nut | headstock (right-handed, front view) -->
-          <div class="guitar" id="guitarEl">
-            <div class="gbody">
-              <!-- acoustic dreadnought body, seen from the front (neck joins on the right) -->
-              <svg class="gbody-svg" viewBox="0 0 430 410" aria-hidden="true">
-                <defs>
-                  <linearGradient id="spruce" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#f0cf96"/><stop offset=".5" stop-color="#e2b46e"/><stop offset="1" stop-color="#c98f4a"/>
-                  </linearGradient>
-                  <pattern id="grain" width="6" height="400" patternUnits="userSpaceOnUse">
-                    <rect width="6" height="400" fill="url(#spruce)"/><rect x="4" width="1" height="400" fill="#b9823f" opacity=".18"/>
-                  </pattern>
-                  <radialGradient id="burst" cx=".45" cy=".5" r=".62">
-                    <stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#4a2a10" stop-opacity=".55"/>
-                  </radialGradient>
-                  <linearGradient id="tort" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#5a2a12"/><stop offset=".5" stop-color="#2a1208"/><stop offset="1" stop-color="#6b3517"/>
-                  </linearGradient>
-                  <radialGradient id="hole" cx=".5" cy=".5" r=".5">
-                    <stop offset="0" stop-color="#050302"/><stop offset=".8" stop-color="#140b04"/><stop offset="1" stop-color="#2a170b"/>
-                  </radialGradient>
-                  <linearGradient id="bridge" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0" stop-color="#2a150a"/><stop offset=".5" stop-color="#4a2814"/><stop offset="1" stop-color="#24120a"/>
-                  </linearGradient>
-                  <radialGradient id="pin" cx=".35" cy=".3" r=".7">
-                    <stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#ece2c9"/><stop offset="1" stop-color="#b9ad90"/>
-                  </radialGradient>
-                  <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <!-- body drawn at 1.265x so it has real dreadnought proportions next to the neck -->
-                <g transform="translate(0 -3.7) scale(1.265)">
-                  <path d="M335 105 C320 60 290 38 250 40 C215 42 200 62 175 62 C150 62 135 15 85 15 C25 15 4 85 4 165 C4 245 25 315 85 315 C135 315 150 268 175 268 C200 268 215 288 250 290 C290 292 320 270 335 225 Z" fill="url(#grain)" stroke="#2a170b" stroke-width="2"/>
-                  <path d="M335 105 C320 60 290 38 250 40 C215 42 200 62 175 62 C150 62 135 15 85 15 C25 15 4 85 4 165 C4 245 25 315 85 315 C135 315 150 268 175 268 C200 268 215 288 250 290 C290 292 320 270 335 225 Z" fill="url(#burst)"/>
-                  <ellipse cx="120" cy="95" rx="80" ry="48" fill="url(#gloss)" opacity=".55" transform="rotate(-18 120 95)"/>
-                  <path d="M331 108 C317 66 288 45 250 47 C216 49 201 69 175 69 C148 69 133 22 85 22 C30 22 11 89 11 165 C11 241 30 308 85 308 C133 308 148 261 175 261 C201 261 216 281 250 283 C288 285 317 264 331 222" fill="none" stroke="#3b2412" stroke-width="4"/>
-                  <path d="M258 222 C290 221 308 238 303 256 C298 272 276 278 256 272 C240 267 233 252 236 240 C239 229 247 223 258 222 Z" fill="url(#tort)" opacity=".92"/>
-                  <circle cx="250" cy="165" r="56" fill="none" stroke="#3b2412" stroke-width="2.5"/>
-                  <circle cx="250" cy="165" r="52" fill="none" stroke="#1c4f3a" stroke-width="3.2"/>
-                  <circle cx="250" cy="165" r="48" fill="none" stroke="#efe2c4" stroke-width="1.6"/>
-                  <circle cx="250" cy="165" r="44" fill="url(#hole)"/>
-                </g>
-                <!-- bridge, saddle and pins: drawn at real size so the pins line up with the strings -->
-                <rect x="100" y="98" width="36" height="214" rx="12" fill="url(#bridge)"/>
-                <rect x="128" y="104" width="4" height="202" fill="#f4ecd8"/>
-                <circle cx="116" cy="124" r="5" fill="url(#pin)"/><circle cx="116" cy="157" r="5" fill="url(#pin)"/><circle cx="116" cy="189" r="5" fill="url(#pin)"/><circle cx="116" cy="221" r="5" fill="url(#pin)"/><circle cx="116" cy="254" r="5" fill="url(#pin)"/><circle cx="116" cy="286" r="5" fill="url(#pin)"/>
-              </svg>
-              <div class="strum-zone" id="strumZone" title="Swipe or click across the strings to strum"></div>
+        <ul class="interest-grid">
+          <li class="glass interest spot reveal is-wide" data-ayu-hover="interest:guitar">
+            <span class="i-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 3l2 2-3 3-1.2-.3-4.4 4.4a3.5 3.5 0 0 1-1 4.4c-1.3 1-1.6 2.5-3 3.3-2 1.2-5-1.8-3.8-3.8.8-1.4 2.3-1.7 3.3-3a3.5 3.5 0 0 1 4.4-1l4.4-4.4L16.4 6l2.6-3Z"/><circle cx="9" cy="15" r="1.2"/></svg></span>
+            <div><h3>Guitar</h3><p>Playing is my reset button. Six strings, endless riffs. My acoustic is playable right below.</p><span class="tag tag-talent">Music</span></div>
+          </li>
+          <li class="glass interest spot reveal" data-ayu-hover="interest:gaming">
+            <span class="i-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6L14 14h-4l-1 1.6A4 4 0 0 1 2 13v-1a4 4 0 0 1 4-4Zm2 2v4m-2-2h4"/><circle cx="16" cy="11" r=".8"/><circle cx="18" cy="13" r=".8"/></svg></span>
+            <div><h3>Gaming</h3><p>Minecraft at heart: building, exploring and teamwork. My playstyle? Builder and explorer.</p></div>
+          </li>
+          <li class="glass interest spot reveal" data-ayu-hover="interest:reading">
+            <span class="i-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Zm0 16a2 2 0 0 1 2-2h13v2"/></svg></span>
+            <div><h3>Reading</h3><p>Knowledge books: encyclopedias and visual dictionaries.</p></div>
+          </li>
+          <li class="glass interest spot reveal" data-ayu-hover="interest:design">
+            <span class="i-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .2-2.3 1.6-2.3H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></span>
+            <div><h3>Graphic design</h3><p>Graphic designer for Impulse 2026, my college's cultural fest.</p><span class="tag tag-talent">Talent</span></div>
+          </li>
+          <li class="glass interest spot reveal" data-ayu-hover="interest:video">
+            <span class="i-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span>
+            <div><h3>Video editing</h3><p>Editing videos now and then.</p></div>
+          </li>
+          <li class="glass interest spot reveal" data-ayu-hover="interest:drawing">
+            <span class="i-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 4l5 5L9 20H4v-5L15 4Z"/><path d="M13 6l5 5"/></svg></span>
+            <div><h3>Drawing</h3><p>Drawing since school, with many 1st prizes in drawing competitions.</p><span class="tag tag-talent">Prize-winning</span></div>
+          </li>
+          <li class="glass interest spot reveal" data-ayu-hover="interest:karate">
+            <span class="i-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M5 9l7 1 7-1M12 10v5l-4 6m4-6 4 6M9 13h6"/></svg></span>
+            <div><h3>Karate</h3><p>Trained in karate and won a bronze medal at a district-level competition.</p><span class="tag tag-talent">District bronze</span></div>
+          </li>
+        </ul>
+
+        <!-- Music: the playable guitar from the previous portfolio, same instrument and sound -->
+        <div class="music" id="guitar">
+          <header class="music-head reveal">
+            <h3>Play my guitar</h3>
+            <p>My acoustic guitar (dreadnought, 16 frets), the way you see it when I face you: body on the left, thick low E string on top. Hold a fret, then strum over the soundhole, or press ▶ to hear Ed Sheeran's "Perfect".</p>
+          </header>
+
+          <p class="scroll-hint" aria-hidden="true">← swipe the guitar sideways →</p>
+          <div class="guitar-wrap reveal">
+            <div class="guitar" id="guitarEl">
+              <div class="gbody">
+                <svg class="gbody-svg" viewBox="0 0 430 410" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="spruce" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#f0cf96"/><stop offset=".5" stop-color="#e2b46e"/><stop offset="1" stop-color="#c98f4a"/>
+                    </linearGradient>
+                    <pattern id="grain" width="6" height="400" patternUnits="userSpaceOnUse">
+                      <rect width="6" height="400" fill="url(#spruce)"/><rect x="4" width="1" height="400" fill="#b9823f" opacity=".18"/>
+                    </pattern>
+                    <radialGradient id="burst" cx=".45" cy=".5" r=".62">
+                      <stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#4a2a10" stop-opacity=".55"/>
+                    </radialGradient>
+                    <linearGradient id="tort" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#5a2a12"/><stop offset=".5" stop-color="#2a1208"/><stop offset="1" stop-color="#6b3517"/>
+                    </linearGradient>
+                    <radialGradient id="hole" cx=".5" cy=".5" r=".5">
+                      <stop offset="0" stop-color="#050302"/><stop offset=".8" stop-color="#140b04"/><stop offset="1" stop-color="#2a170b"/>
+                    </radialGradient>
+                    <linearGradient id="bridge" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="#2a150a"/><stop offset=".5" stop-color="#4a2814"/><stop offset="1" stop-color="#24120a"/>
+                    </linearGradient>
+                    <radialGradient id="pin" cx=".35" cy=".3" r=".7">
+                      <stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#ece2c9"/><stop offset="1" stop-color="#b9ad90"/>
+                    </radialGradient>
+                    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <g transform="translate(0 -3.7) scale(1.265)">
+                    <path d="M335 105 C320 60 290 38 250 40 C215 42 200 62 175 62 C150 62 135 15 85 15 C25 15 4 85 4 165 C4 245 25 315 85 315 C135 315 150 268 175 268 C200 268 215 288 250 290 C290 292 320 270 335 225 Z" fill="url(#grain)" stroke="#2a170b" stroke-width="2"/>
+                    <path d="M335 105 C320 60 290 38 250 40 C215 42 200 62 175 62 C150 62 135 15 85 15 C25 15 4 85 4 165 C4 245 25 315 85 315 C135 315 150 268 175 268 C200 268 215 288 250 290 C290 292 320 270 335 225 Z" fill="url(#burst)"/>
+                    <ellipse cx="120" cy="95" rx="80" ry="48" fill="url(#gloss)" opacity=".55" transform="rotate(-18 120 95)"/>
+                    <path d="M331 108 C317 66 288 45 250 47 C216 49 201 69 175 69 C148 69 133 22 85 22 C30 22 11 89 11 165 C11 241 30 308 85 308 C133 308 148 261 175 261 C201 261 216 281 250 283 C288 285 317 264 331 222" fill="none" stroke="#3b2412" stroke-width="4"/>
+                    <path d="M258 222 C290 221 308 238 303 256 C298 272 276 278 256 272 C240 267 233 252 236 240 C239 229 247 223 258 222 Z" fill="url(#tort)" opacity=".92"/>
+                    <circle cx="250" cy="165" r="56" fill="none" stroke="#3b2412" stroke-width="2.5"/>
+                    <circle cx="250" cy="165" r="52" fill="none" stroke="#1c4f3a" stroke-width="3.2"/>
+                    <circle cx="250" cy="165" r="48" fill="none" stroke="#efe2c4" stroke-width="1.6"/>
+                    <circle cx="250" cy="165" r="44" fill="url(#hole)"/>
+                  </g>
+                  <rect x="100" y="98" width="36" height="214" rx="12" fill="url(#bridge)"/>
+                  <rect x="128" y="104" width="4" height="202" fill="#f4ecd8"/>
+                  <circle cx="116" cy="124" r="5" fill="url(#pin)"/><circle cx="116" cy="157" r="5" fill="url(#pin)"/><circle cx="116" cy="189" r="5" fill="url(#pin)"/><circle cx="116" cy="221" r="5" fill="url(#pin)"/><circle cx="116" cy="254" r="5" fill="url(#pin)"/><circle cx="116" cy="286" r="5" fill="url(#pin)"/>
+                </svg>
+                <div class="strum-zone" id="strumZone" title="Swipe or click across the strings to strum"></div>
+              </div>
+              <div class="fretboard" id="fretboard"></div>
+              <div class="nut"></div>
+              <div class="headstock"><div class="pegs" id="pegs"></div></div>
+              <div class="strings" id="strings"></div>
             </div>
-            <div class="fretboard" id="fretboard"></div>
-            <div class="nut"></div>
-            <div class="headstock"><div class="pegs" id="pegs"></div></div>
-            <div class="strings" id="strings"></div>
           </div>
-        </div>
 
-        <div class="guitar-controls">
-          <div class="g-panel note-display"><span class="muted">Now playing:</span> <b id="nowPlaying">—</b></div>
-          <div class="g-panel capo-ctl" title="Clamp a capo on the neck: every open string goes up">
-            <span class="muted">Capo:</span>
-            <button class="g-btn small" id="capoDown" type="button" aria-label="Capo down">−</button>
-            <b id="capoVal">Off</b>
-            <button class="g-btn small" id="capoUp" type="button" aria-label="Capo up">+</button>
+          <div class="guitar-controls">
+            <div class="g-panel note-display"><span class="muted">Now playing:</span> <b id="nowPlaying">—</b></div>
+            <div class="g-panel capo-ctl" title="Clamp a capo on the neck: every open string goes up">
+              <span class="muted">Capo:</span>
+              <button class="g-btn small" id="capoDown" type="button" aria-label="Capo down">−</button>
+              <b id="capoVal">Off</b>
+              <button class="g-btn small" id="capoUp" type="button" aria-label="Capo up">+</button>
+            </div>
+            <div class="chords" id="chords"></div>
           </div>
-          <div class="chords" id="chords"></div>
-        </div>
-        <div class="menu-row">
-          <button class="g-btn" id="songBtn" type="button">▶ Perfect (Ed Sheeran) · capo 1</button>
-          <button class="g-btn" id="jamBtn" type="button" aria-expanded="false" aria-controls="jamPanel">Jam Mode</button>
-          <button class="g-btn" id="strumBtn" type="button">Strum ↓ (Space)</button>
-          <button class="g-btn" id="clearBtn" type="button">Release fingers</button>
-        </div>
+          <div class="menu-row">
+            <button class="g-btn" id="songBtn" type="button">▶ Perfect (Ed Sheeran) · capo 1</button>
+            <button class="g-btn" id="jamBtn" type="button" aria-expanded="false" aria-controls="jamPanel">Jam Mode</button>
+            <button class="g-btn" id="strumBtn" type="button">Strum ↓ (Space)</button>
+            <button class="g-btn" id="clearBtn" type="button">Release fingers</button>
+          </div>
 
-        <div class="jam-panel" id="jamPanel" hidden>
-          <div class="jam-head">
-            <div><h3>Jam Mode</h3><p class="muted">Pick a chord, strum it, or start the rhythm and switch chords while it plays. Changes land on the next stroke, so you stay in time.</p></div>
-            <button class="g-btn" id="jamExit" type="button">✕ Exit</button>
+          <div class="jam-panel" id="jamPanel" hidden>
+            <div class="jam-head">
+              <div><h3>Jam Mode</h3><p class="muted">Pick a chord, strum it, or start the rhythm and switch chords while it plays. Changes land on the next stroke, so you stay in time.</p></div>
+              <button class="g-btn" id="jamExit" type="button">✕ Exit</button>
+            </div>
+            <div class="jam-now"><span class="muted">Chord:</span> <b id="jamNow">Pick a chord</b> <span class="jam-beats" id="jamBeats" aria-hidden="true"></span></div>
+            <div class="jam-pads" id="jamPads"></div>
+            <div class="jam-row">
+              <button class="g-btn" id="jamDown" type="button">↓ Strum down</button>
+              <button class="g-btn" id="jamUp" type="button">↑ Strum up</button>
+              <button class="g-btn" id="jamMute" type="button">✋ Mute strings</button>
+            </div>
+            <div class="jam-row">
+              <label class="jam-field">Rhythm <select id="jamStyle"></select></label>
+              <label class="jam-field">Tempo <input type="range" id="jamTempo" min="60" max="140" step="1" value="90"> <output id="jamBpm">90 BPM</output></label>
+              <button class="g-btn" id="jamPlay" type="button">▶ Start rhythm</button>
+            </div>
+            <p class="muted jam-label">Chord progressions (loop one chord per bar):</p>
+            <div class="jam-progs" id="jamProgs"></div>
+            <p class="jam-help"><kbd>1</kbd>–<kbd>9</kbd> <kbd>0</kbd> <kbd>-</kbd> chords · <kbd>Space</kbd> or <kbd>↓</kbd> strum down · <kbd>Shift</kbd>+<kbd>Space</kbd> or <kbd>↑</kbd> strum up · <kbd>M</kbd> mute · <kbd>Enter</kbd> start/stop rhythm · <kbd>Esc</kbd> exit. The capo above works here too.</p>
           </div>
-          <div class="jam-now"><span class="muted">Chord:</span> <b id="jamNow">Pick a chord</b> <span class="jam-beats" id="jamBeats" aria-hidden="true"></span></div>
-          <div class="jam-pads" id="jamPads"></div>
-          <div class="jam-row">
-            <button class="g-btn" id="jamDown" type="button">↓ Strum down</button>
-            <button class="g-btn" id="jamUp" type="button">↑ Strum up</button>
-            <button class="g-btn" id="jamMute" type="button">✋ Mute strings</button>
-          </div>
-          <div class="jam-row">
-            <label class="jam-field">Rhythm <select id="jamStyle"></select></label>
-            <label class="jam-field">Tempo <input type="range" id="jamTempo" min="60" max="140" step="1" value="90"> <output id="jamBpm">90 BPM</output></label>
-            <button class="g-btn" id="jamPlay" type="button">▶ Start rhythm</button>
-          </div>
-          <p class="muted jam-label">Chord progressions (loop one chord per bar):</p>
-          <div class="jam-progs" id="jamProgs"></div>
-          <p class="jam-help"><kbd>1</kbd>–<kbd>9</kbd> <kbd>0</kbd> <kbd>-</kbd> chords · <kbd>Space</kbd> or <kbd>↓</kbd> strum down · <kbd>Shift</kbd>+<kbd>Space</kbd> or <kbd>↑</kbd> strum up · <kbd>M</kbd> mute · <kbd>Enter</kbd> start/stop rhythm · <kbd>Esc</kbd> exit. The capo above works here too.</p>
-        </div>
 
-        <div class="g-panel howto">
-          <h3 class="panel-title">Controls</h3>
-          <ul>
-            <li><b>Click &amp; hold</b> a fret to press it (it plays the note). Drag along a string to <b>slide</b>.</li>
-            <li><b>Right-click</b> (or long-press) a fret to <b>pin</b> a finger. Pick a <b>chord</b> to pin a whole shape.</li>
-            <li>Swipe the mouse across the strings on the <b>body</b> to strum.</li>
-            <li>Use <b>Capo − / +</b> to clamp a capo on frets 1–7. Chords move up with it, just like a real guitar. Auto-play puts on its own capo and gives yours back after.</li>
-            <li><kbd>e</kbd> low E · <kbd>a</kbd> A · <kbd>d</kbd> D · <kbd>g</kbd> G · <kbd>b</kbd> B · <kbd>Shift</kbd>+<kbd>E</kbd> high E (upper octave) · <kbd>Space</kbd> strum</li>
-            <li><b>Jam Mode</b> gives you chord pads, strum buttons, a rhythm with tempo, and chord progressions to play along with.</li>
-            <li>Standard tuning E A D G B E (low to high). Every fret is exactly one semitone higher.</li>
-          </ul>
+          <details class="g-panel howto">
+            <summary>How to play</summary>
+            <ul>
+              <li><b>Click &amp; hold</b> a fret to press it (it plays the note). Drag along a string to <b>slide</b>.</li>
+              <li><b>Right-click</b> (or long-press) a fret to <b>pin</b> a finger. Pick a <b>chord</b> to pin a whole shape.</li>
+              <li>Swipe the mouse across the strings on the <b>body</b> to strum.</li>
+              <li>Use <b>Capo − / +</b> to clamp a capo on frets 1–7. Chords move up with it, just like a real guitar. Auto-play puts on its own capo and gives yours back after.</li>
+              <li><kbd>e</kbd> low E · <kbd>a</kbd> A · <kbd>d</kbd> D · <kbd>g</kbd> G · <kbd>b</kbd> B · <kbd>Shift</kbd>+<kbd>E</kbd> high E (upper octave) · <kbd>Space</kbd> strum</li>
+              <li><b>Jam Mode</b> gives you chord pads, strum buttons, a rhythm with tempo, and chord progressions to play along with.</li>
+              <li>Standard tuning E A D G B E (low to high). Every fret is exactly one semitone higher.</li>
+            </ul>
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- 07 · Contact -->
+    <!-- Arcade -->
+    <section class="section" id="arcade" data-section="arcade" aria-labelledby="arcade-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span>07</span> Arcade</p>
+          <h2 id="arcade-title">Take a break. Play something.</h2>
+          <p class="section-lead">Four mini games I built from scratch on an HTML canvas. Pick one and beat your best score (it stays saved on your device).</p>
+        </header>
+        <div class="arcade reveal">
+          <div class="arcade-picker" role="group" aria-label="Choose a game">
+            <button class="arc-card" type="button" data-game="bubbles"><span class="arc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="4"/><circle cx="16.5" cy="7" r="3"/><circle cx="14" cy="16" r="4.5"/></svg></span><b>Bubble Shooter</b><small>Aim, match 3, pop</small></button>
+            <button class="arc-card" type="button" data-game="snake"><span class="arc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18h9a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h9"/><circle cx="19" cy="6" r="1.5"/></svg></span><b>Snake</b><small>Eat, grow, survive</small></button>
+            <button class="arc-card" type="button" data-game="sweeper"><span class="arc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="5" ry="6"/><path d="M12 8v12M7 11 3 9m4 5H3m4 3-4 2m14-8 4-2m-4 5h4m-4 3 4 2M10 6 8 3m6 3 2-3"/></svg></span><b>Bug Sweeper</b><small>Find the hidden bugs</small></button>
+            <button class="arc-card" type="button" data-game="blocks"><span class="arc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><b>Block 2048</b><small>Merge Bit up to Unicorn</small></button>
+          </div>
+          <div class="arcade-stage glass">
+            <div class="arcade-hud">
+              <b class="arc-title" id="arcTitle">Bubble Shooter</b>
+              <span class="arc-stat"><small id="arcS1Label">Score</small><b id="arcS1">0</b></span>
+              <span class="arc-stat"><small id="arcS2Label">Best</small><b id="arcS2">0</b></span>
+              <button class="arc-btn ghost" type="button" id="arcAlt" hidden></button>
+              <button class="arc-btn ghost" type="button" id="arcPause" hidden aria-pressed="false">⏸ Pause</button>
+              <button class="arc-btn" type="button" id="arcRestart">↻ Restart</button>
+            </div>
+            <div class="arcade-screen">
+              <canvas id="arcCanvas" width="400" height="400" aria-label="Game board"></canvas>
+              <div class="arcade-overlay" id="arcOverlay" hidden>
+                <h3 id="arcOvTitle"></h3>
+                <p id="arcOvText"></p>
+                <button class="btn btn-primary" type="button" id="arcOvBtn">Start</button>
+              </div>
+            </div>
+            <p class="arcade-help" id="arcHelp"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resume -->
+    <section class="section" id="resume" data-section="resume" aria-labelledby="resume-title">
+      <div class="container">
+        <div class="glass resume-card reveal">
+          <div class="resume-copy">
+            <p class="kicker"><span>08</span> Resume</p>
+            <h2 id="resume-title">The two-page version.</h2>
+            <p class="section-lead">Education, skills, projects, achievements and roles on a clean A4 CV. Download the PDF, open it online, or print it.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="/cv/Ayush_Shaw_CV.pdf" download data-ayu-hover="cv">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+                Download PDF
+              </a>
+              <a class="btn btn-glass" href="/cv/">View online</a>
+              <a class="btn btn-ghost" href="/cv/?print=1">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>
+                Print
+              </a>
+            </div>
+          </div>
+          <div class="paper" aria-hidden="true">
+            <div class="paper-head"><b>Ayush Shaw</b><span>B.Tech CSE (AI &amp; ML)</span></div>
+            <i class="ln w80"></i><i class="ln w60"></i>
+            <p class="paper-sec">Education</p><i class="ln w90"></i><i class="ln w70"></i>
+            <p class="paper-sec">Projects</p><i class="ln w85"></i><i class="ln w75"></i><i class="ln w65"></i>
+            <p class="paper-sec">Achievements</p><i class="ln w80"></i><i class="ln w55"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
     <section class="section" id="contact" data-section="contact" aria-labelledby="contact-title">
       <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span>09</span> Contact</p>
+          <h2 id="contact-title">Let's build something.</h2>
+          <p class="section-lead">Internship, collab, hackathon team-up or a jam session? Reach out. Email is the quickest.</p>
+        </header>
+
         <div class="contact-grid">
-          <div class="contact-copy reveal">
-            <p class="section-cmd"><span class="c-green">$</span> ping ayush</p>
-            <h2 id="contact-title"><span class="sec-num">07.</span> Let's build something.</h2>
-            <p class="section-lead">Open to internships, collabs, hackathons and jam sessions. Email is the quickest way to reach me.</p>
-            <div class="contact-actions">
-              <a class="btn btn-solid" href="mailto:ayushshaw280807@gmail.com">
-                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>
-                Email me
-              </a>
-              <a class="btn btn-line" href="/cv/Ayush_Shaw_CV.pdf" download>
-                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
-                Download CV
-              </a>
-              <a class="btn btn-line" href="/cv/?print=1">
-                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>
-                Print CV
-              </a>
-            </div>
+          <div class="glass contact-card reveal">
+            <ul class="contact-list">
+              <li><span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg></span><span><small>Email</small><a href="mailto:ayushshaw280807@gmail.com" data-ayu-hover="email">ayushshaw280807@gmail.com</a></span></li>
+              <li><span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span><span><small>Phone</small><a href="tel:+918481884270">+91 84818 84270</a></span></li>
+              <li><span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 19l-4 1Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2L9 9.5Z"/></svg></span><span><small>WhatsApp</small><a href="https://wa.me/918481884270" target="_blank" rel="noopener noreferrer">wa.me/918481884270</a></span></li>
+              <li><span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><small>Location</small>West Bengal, India</span></li>
+              <li><span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5L2 9Zm4 2v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span><span><small>College</small>Techno Bengal Institute of Technology · MAKAUT</span></li>
+            </ul>
+
+            <h3 class="mini-title">Social</h3>
+            <ul class="social-cards" aria-label="Social profiles">
+              <li><a class="s-card" href="https://www.linkedin.com/in/ayush-shaw-314b07389/" target="_blank" rel="noopener noreferrer" data-ayu-hover="linkedin"><svg class="icon icon-fill" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.83v1.5h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v5.43h-4v-4.82c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.9h-4v-11Z"/></svg><span><b>LinkedIn</b><small>in/ayush-shaw-314b07389</small></span></a></li>
+              <li><a class="s-card" href="https://github.com/Ayush280807" target="_blank" rel="noopener noreferrer" data-ayu-hover="github"><svg class="icon icon-fill" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span><b>GitHub</b><small>Ayush280807</small></span></a></li>
+              <li><a class="s-card" href="https://www.instagram.com/ayushyappss/" target="_blank" rel="noopener noreferrer" data-ayu-hover="instagram"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg><span><b>Instagram</b><small>@ayushyappss</small></span></a></li>
+              <li><a class="s-card" href="https://x.com/AyushSh50731018" target="_blank" rel="noopener noreferrer" data-ayu-hover="x"><svg class="icon icon-fill" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.48 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3Zm-1.08 16.2h1.7L7.42 4.73H5.6l11.07 14.47Z"/></svg><span><b>X (Twitter)</b><small>@AyushSh50731018</small></span></a></li>
+            </ul>
           </div>
 
-          <div class="terminal reveal">
-            <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">bash · contact</span></div>
-            <div class="term-body">
-              <p class="term-line"><span class="c-green">$</span> ping ayush --all</p>
-              <ul class="term-out" aria-label="Contact details">
-                <li><span class="t-key">email</span><a href="mailto:ayushshaw280807@gmail.com">ayushshaw280807@gmail.com</a></li>
-                <li><span class="t-key">phone</span><a href="tel:+918481884270">+91 84818 84270</a></li>
-                <li><span class="t-key">whatsapp</span><a href="https://wa.me/918481884270" target="_blank" rel="noopener noreferrer">wa.me/918481884270</a></li>
-                <li><span class="t-key">linkedin</span><a href="https://www.linkedin.com/in/ayush-shaw-314b07389" target="_blank" rel="noopener noreferrer">in/ayush-shaw-314b07389</a></li>
-                <li><span class="t-key">github</span><a href="https://github.com/Ayush280807" target="_blank" rel="noopener noreferrer">github.com/Ayush280807</a></li>
-                <li><span class="t-key">x</span><a href="https://x.com/AyushSh50731018" target="_blank" rel="noopener noreferrer">@AyushSh50731018</a></li>
-                <li><span class="t-key">instagram</span><a href="https://www.instagram.com/ayushyappss/" target="_blank" rel="noopener noreferrer">@ayushyappss</a></li>
-                <li><span class="t-key">location</span><span>West Bengal, India</span></li>
-                <li><span class="t-key">college</span><span>Techno Bengal Institute of Technology · MAKAUT</span></li>
-              </ul>
-              <p class="term-line"><span class="c-green">$</span> <span class="term-typing" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span></p>
-            </div>
-          </div>
+          <form class="glass msg-form reveal" id="msgForm" novalidate>
+            <h3 class="mini-title">Send a message</h3>
+            <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" maxlength="80" required></label>
+            <label class="field"><span>Your email</span><input type="email" name="email" autocomplete="email" maxlength="120" required></label>
+            <label class="field"><span>Message</span><textarea name="message" rows="5" maxlength="2000" required></textarea></label>
+            <p class="form-error" id="msgError" role="alert" hidden></p>
+            <button class="btn btn-primary" type="submit">Send <span aria-hidden="true">→</span></button>
+            <p class="form-note">Opens your email app with the message ready to send. Nothing is stored on this site.</p>
+          </form>
         </div>
       </div>
     </section>
@@ -835,43 +931,39 @@ languages = {
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p><span class="c-green">©</span> <span data-year>2026</span> Ayush Shaw · hand-built with HTML, CSS &amp; JavaScript</p>
+      <p>© <span data-year>2026</span> Ayush Shaw · hand-built with HTML, CSS &amp; JavaScript</p>
       <nav aria-label="Footer">
-        <a href="/cv/">cv</a>
-        <a href="https://www.linkedin.com/in/ayush-shaw-314b07389" target="_blank" rel="noopener noreferrer">linkedin</a>
-        <a href="https://github.com/Ayush280807" target="_blank" rel="noopener noreferrer">github</a>
-        <a href="#top">back to top ↑</a>
+        <a href="/cv/">CV</a>
+        <a href="https://github.com/Ayush280807/Ayush_CV" target="_blank" rel="noopener noreferrer">Source</a>
+        <a href="#home">Back to top ↑</a>
       </nav>
     </div>
   </footer>
 
-  <!-- Bit, the guide: follows you down the page -->
-  <aside class="guide" id="guide" aria-label="Site guide">
-    <div class="guide-bubble" id="guideBubble" role="status" aria-live="polite" hidden>
-      <p class="guide-name"><span class="pulse" aria-hidden="true"></span> Bit <span class="muted">· site guide</span></p>
-      <p class="guide-text" id="guideText"></p>
-      <div class="guide-actions" id="guideActions"></div>
-      <div class="guide-steps" id="guideSteps" aria-hidden="true"></div>
-      <button class="guide-close" type="button" id="guideClose" aria-label="Close guide message">✕</button>
-    </div>
-    <button class="guide-bot" type="button" id="guideBot" aria-label="Talk to Bit, the site guide" aria-controls="guideBubble" aria-expanded="false">
-      <span class="guide-bot-ring" aria-hidden="true"></span>
-      <span class="guide-bot-art" id="guideArt" aria-hidden="true"></span>
-    </button>
-  </aside>
-
-  <!-- Command palette -->
-  <dialog class="palette" id="palette" aria-label="Jump to a section or action">
-    <div class="palette-box">
-      <label class="palette-search">
-        <span class="c-green" aria-hidden="true">›</span>
-        <span class="sr-only">Search sections and actions</span>
-        <input type="text" id="paletteInput" placeholder="Type a command or section…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list">
-        <kbd>Esc</kbd>
-      </label>
-      <ul class="palette-list" id="paletteList" role="listbox" aria-label="Results"></ul>
-      <p class="palette-foot"><kbd>↑</kbd><kbd>↓</kbd> move · <kbd>Enter</kbd> run · <kbd>Ctrl K</kbd> toggle</p>
-    </div>
-  </dialog>
+  <!-- Talk to A Y U -->
+  <section class="ayu-panel" id="ayuPanel" aria-labelledby="ayuPanelTitle" hidden>
+    <header class="ayu-panel-head">
+      <div>
+        <h2 id="ayuPanelTitle">A Y U</h2>
+        <p>Site companion · scripted replies</p>
+      </div>
+      <div class="ayu-panel-tools">
+        <button class="ayu-tool" type="button" id="ayuMute" aria-pressed="false">Quiet mode</button>
+        <button class="ayu-tool ayu-close" type="button" id="ayuPanelClose" aria-label="Close the A Y U panel">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </header>
+    <ol class="ayu-log" id="ayuLog" aria-live="polite" aria-label="Conversation"></ol>
+    <div class="ayu-chips" id="ayuChips" aria-label="Suggested questions"></div>
+    <form class="ayu-form" id="ayuForm" autocomplete="off">
+      <label class="sr-only" for="ayuInput">Ask A Y U</label>
+      <input id="ayuInput" type="text" maxlength="120" placeholder="Ask about projects, hobbies, education…" spellcheck="false">
+      <button class="ayu-send" type="submit" aria-label="Send">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7-7-1Z"/></svg>
+      </button>
+    </form>
+    <p class="ayu-disclose">A Y U answers from a fixed set of replies written from this site's content. It is not an AI chatbot and sends nothing anywhere.</p>
+  </section>
 </body>
 </html>

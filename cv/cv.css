@@ -5,8 +5,8 @@
   --ink: #16181d;
   --ink-soft: #3d424c;
   --muted: #6b717c;
-  --rule: #d6ded9;
-  --accent: #0e7a44;
+  --rule: #d6dde6;
+  --accent: #1d6fa5;
   --paper: #ffffff;
 }
 
@@ -14,7 +14,7 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: #050706;
+  background: #07090d;
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
@@ -23,7 +23,7 @@ a { color: inherit; text-decoration: none; }
 h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
 ul { list-style: none; }
 
-:focus-visible { outline: 2px solid #39ff88; outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; border-radius: 4px; }
 
 /* Toolbar (screen only) */
 .toolbar {
@@ -33,22 +33,22 @@ ul { list-style: none; }
   background: rgba(5, 7, 6, 0.92);
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(57, 255, 136, 0.14);
-  color: #e4f3ea;
+  color: #e8eef6;
 }
-.tb-link { font-weight: 500; font-size: 0.92rem; color: #a8bdb1; }
-.tb-link:hover { color: #39ff88; }
+.tb-link { font-weight: 500; font-size: 0.92rem; color: #aab5c4; }
+.tb-link:hover { color: #38bdf8; }
 .tb-actions { display: flex; gap: 10px; }
 .tb-btn {
   display: inline-flex; align-items: center;
   padding: 8px 16px; border-radius: 999px;
   font-family: inherit; font-weight: 600; font-size: 0.85rem; line-height: 1.2;
-  color: #e4f3ea; background: rgba(255, 255, 255, 0.04);
+  color: #e8eef6; background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.16);
   cursor: pointer;
 }
-.tb-btn:hover { border-color: rgba(57, 255, 136, 0.6); color: #39ff88; }
-.tb-primary { background: #39ff88; color: #021a0c; border-color: transparent; }
-.tb-primary:hover { color: #021a0c; filter: brightness(1.05); }
+.tb-btn:hover { border-color: rgba(56, 189, 248, 0.6); color: #38bdf8; }
+.tb-primary { background: #38bdf8; color: #04121c; border-color: transparent; }
+.tb-primary:hover { color: #04121c; filter: brightness(1.05); }
 
 /* Sheet */
 .sheet {

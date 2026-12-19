@@ -1,38 +1,40 @@
 # Ayush Shaw · Portfolio & CV
 
-Personal portfolio and digital CV of **Ayush Shaw**, a B.Tech Computer Science and Engineering student at Techno Bengal Institute of Technology (MAKAUT), West Bengal.
+Personal portfolio and digital CV of **Ayush Shaw**, a B.Tech Computer Science and Engineering (AI & ML) student at Techno Bengal Institute of Technology (MAKAUT), West Bengal.
 
 **Live site:** https://ayush-shaw-cv.vercel.app
 **CV (PDF):** https://ayush-shaw-cv.vercel.app/cv/Ayush_Shaw_CV.pdf
 
 ## What's inside
 
-A black-and-green, terminal-style site. Every section is a "command" on one connected circuit rail, and a robot guide called **Bit** walks visitors through it.
+A charcoal and blue site with soft glass panels, an animated background, and **A Y U**, a big-headed cartoon companion who runs around the page and helps visitors find their way.
 
 | Section | Contents |
 |---|---|
-| `00 boot` (hero) | `whoami` intro, tags, Download CV, View Projects, LinkedIn, GitHub, quick stats, Bit waving |
-| `01 about` | Background, current roles (`ps --roles`) and a summary written as a JavaScript object |
-| `02 education` | `git log` timeline: B.Tech CSE (ongoing, semester 3), Class XII (90.25%), Class X (90.4%) |
-| `03 skills` | Editor with one file per skill group: languages, AI and apps, Python libraries, hardware, design, professional |
-| `04 projects` | Suryantra, PackSmart AI, Veridian Bank, Electronics Repair Service Management System, Smart Autonomous Robotic Car, Guardian Glove |
-| `05 wins` | Bits to Bytes 2K26 medal board, `achievements.log`, certifications |
-| `06 guitar` | Playable 16-fret acoustic guitar: frets, strumming, chords, capo, "Perfect" auto-play and Jam Mode |
-| `07 contact` | Terminal with email, phone, WhatsApp, LinkedIn, GitHub, X and Instagram |
-| CV | `/cv/`: printable A4 page with Download PDF and Print buttons |
+| Home | Intro, roles, Download CV, social links, quick stats, A Y U on stage |
+| About | Bio, quick facts, character traits, roles and communities, goals |
+| Education | Timeline: B.Tech CSE (AI & ML) with SGPA bars and YGPA, Class XII (ISC 2025) and Class X (ICSE 2023) with subject highlights |
+| Skills | Languages, AI and apps, Python libraries, hardware, design, professional skills |
+| Projects | Suryantra, PackSmart AI, Veridian Bank, Electronics Repair Service Management System, Smart Autonomous Robotic Car, Guardian Glove |
+| Achievements | Bits to Bytes 2K26 medal board, prizes, ten certificates |
+| Interests | Guitar, gaming, reading, graphic design, video editing, drawing, karate, plus the playable guitar |
+| Arcade | Bubble Shooter, Snake, Bug Sweeper and Block 2048, with best scores saved on the device |
+| Resume | Download, view online or print the CV |
+| Contact | Email, phone, WhatsApp, location, LinkedIn, GitHub, Instagram, X, and a message form that opens the visitor's email app |
 
 ### Interactive parts
 
-- **Bit, the guide** (`assets/js/guide.js`): greets first-time visitors, runs an 8-stop tour (Back / Next / End, progress dots, section highlight), gives one tip per section, follows the pointer with its eyes and nods along when the guitar plays. Esc closes it; the tour state is kept in `localStorage`.
-- **Command palette**: `Ctrl K` (or `/`) jumps to any section or runs an action: download the CV, start the tour, play the guitar, open Jam Mode.
-- **Circuit rail and scroll progress** show where you are on the page.
-- **Guitar** (`assets/js/guitar.js`): Web Audio plucked-string synthesis, no audio files. Standard tuning E A D G B E, 16 frets, keys `e a d g b`, `Shift+E` and `Space`.
+- **A Y U** (`assets/js/ayu.js`, `assets/css/ayu.css`): a hand-drawn SVG character. Eyes and head follow the cursor; it blinks, smiles, raises its brows, waves, points, nods, shrugs, hops and cheers. After the hero it runs along the side margins on wide screens and between the corners on smaller ones, and moves away from buttons, games and form fields. It comments on each section (with pauses so it never chatters), reacts to hovered links and cards, nods along to the guitar and cheers for arcade wins.
+- **Ask A Y U** (`Ctrl K`, the header button or a click on the character): a small panel with suggestion chips for About, Education, Skills, Projects, Hobbies, Interests, Talents, Achievements, Arcade, Resume, Guitar, GitHub, LinkedIn, Instagram, Twitter, Contact, Start tour and Help. Replies are written in advance from the page content; it is not an AI model and sends nothing anywhere. Quiet mode turns off unprompted comments.
+- **Optional tour**: ten stops with Previous, Next, Skip and Exit. It only starts when the visitor asks.
+- **Guitar** (`assets/js/guitar.js`): Web Audio plucked-string synthesis, no audio files. Standard tuning E A D G B E, 16 frets, chords, capo, "Perfect" auto-play and Jam Mode.
+- **Arcade** (`assets/js/games.js`): four canvas games with keyboard, mouse and touch controls.
 
 ## Tech
 
 Plain HTML, CSS and JavaScript. No frameworks, no build step, no runtime dependencies and no third-party scripts. Fonts are Space Grotesk, Inter and JetBrains Mono from Google Fonts.
 
-- Semantic, accessible markup: skip link, labelled navigation, keyboard-friendly menu, tabs and palette (`<dialog>`), visible focus styles, `prefers-reduced-motion` support (animations, the background network and typing effects switch off)
+- Semantic, accessible markup: skip link, labelled navigation, keyboard-friendly menu, tabs and companion panel, visible focus styles, `prefers-reduced-motion` support (animations, the background network and typing effects switch off)
 - SEO: descriptive metadata, canonical URLs, Open Graph and Twitter cards, JSON-LD `Person` data, `robots.txt` and `sitemap.xml`
 - Security headers in `vercel.json`: strict Content-Security-Policy (`script-src 'self'`, no inline scripts, `frame-ancestors 'none'`), HSTS, `nosniff`, Referrer-Policy, Permissions-Policy, COOP and CORP
 - Dynamic content is written with `textContent` and DOM APIs only; external links use `rel="noopener noreferrer"`
@@ -48,14 +50,17 @@ Plain HTML, CSS and JavaScript. No frameworks, no build step, no runtime depende
 │   ├── cv.css, cv.js
 │   └── Ayush_Shaw_CV.pdf   Generated from cv/index.html
 ├── assets/
-│   ├── css/style.css       Theme and layout
+│   ├── css/style.css       Theme, layout and arcade
+│   ├── css/ayu.css         A Y U and its panel
 │   ├── css/guitar.css      Guitar look and controls
 │   ├── js/boot.js          Marks the page as JS-enabled before it paints
-│   ├── js/main.js          Navigation, rail, reveals, skills tabs, background, command palette
+│   ├── js/main.js          Navigation, reveals, counters, background, message form
+│   ├── js/ayu.js           A Y U: drawing motion, dialogue, commands and tour
 │   ├── js/guitar.js        Playable guitar
-│   ├── js/guide.js         Bit, the robot guide
+│   ├── js/games.js         Arcade games
 │   └── img/                Open Graph image, icons, project screenshots
 ├── favicon.svg, site.webmanifest, robots.txt, sitemap.xml
+├── MIGRATION.md            Content checklist against the previous portfolio
 ├── vercel.json             Hosting config and security headers
 └── tools/
     ├── serve.js            Local server with the same headers (127.0.0.1 only)
