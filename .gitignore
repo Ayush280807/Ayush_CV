@@ -1,0 +1,16 @@
+# Secrets and local config
+.env
+.env*
+.vercel/
+
+# Original (unredacted) documents never leave this machine
+private/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+node_modules/
+*.log

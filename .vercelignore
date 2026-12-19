@@ -1,0 +1,5 @@
+# Only the public site is uploaded
+.*
+private/
+tools/
+README.md

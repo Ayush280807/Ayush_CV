@@ -1,0 +1,12 @@
+{
+  "name": "Ayush Shaw · Portfolio & CV",
+  "short_name": "Ayush Shaw",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0a0c11",
+  "theme_color": "#0a0c11",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
