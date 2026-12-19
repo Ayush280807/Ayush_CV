@@ -3,41 +3,68 @@
 <head>
 <meta charset="utf-8">
 <title>OG image source</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
 <style>
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
   body {
     background:
-      radial-gradient(55% 70% at 85% 10%, rgba(217,183,126,.22), transparent 70%),
-      radial-gradient(50% 70% at 0% 0%, rgba(138,169,230,.18), transparent 70%),
-      #0a0c11;
-    color: #e8e6e1; font-family: Inter, sans-serif;
-    position: relative;
+      radial-gradient(50% 70% at 82% 20%, rgba(57,255,136,.18), transparent 70%),
+      radial-gradient(40% 60% at 0% 100%, rgba(98,244,255,.08), transparent 70%),
+      #050706;
+    color: #e4f3ea; font-family: "Space Grotesk", sans-serif; position: relative;
   }
-  .grid { position: absolute; inset: 0;
-    background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
-    background-size: 60px 60px;
-    -webkit-mask-image: radial-gradient(70% 80% at 50% 40%, #000 30%, transparent 80%); }
-  .wrap { position: absolute; inset: 0; padding: 80px 90px; display: flex; flex-direction: column; justify-content: space-between; }
-  .top { display: flex; align-items: center; gap: 18px; }
-  .mark { width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; font: 500 26px/1 Fraunces, serif; color: #ecd2a2; border: 1.5px solid rgba(217,183,126,.5); background: rgba(217,183,126,.1); }
-  .kicker { font: 500 18px/1 "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; color: #d9b77e; }
-  h1 { margin: 0; font: 500 112px/1 Fraunces, serif; letter-spacing: -.025em; color: #fbf8f2; }
-  p { margin: 22px 0 0; font: 400 34px/1.3 Fraunces, serif; color: #d8d4cc; max-width: 900px; }
-  em { color: #ecd2a2; }
-  .chips { display: flex; gap: 12px; }
-  .chips span { font: 500 19px/1 "JetBrains Mono", monospace; padding: 12px 18px; border-radius: 10px; color: #b9bcc4; background: rgba(138,169,230,.1); border: 1px solid rgba(138,169,230,.22); }
+  .dots { position: absolute; inset: 0; background: radial-gradient(rgba(57,255,136,.16) 1.2px, transparent 1.6px) 0 0 / 30px 30px;
+    -webkit-mask-image: linear-gradient(90deg, #000 20%, transparent 85%); }
+  .wrap { position: absolute; left: 80px; top: 70px; bottom: 70px; width: 720px; display: flex; flex-direction: column; justify-content: space-between; }
+  .prompt { font: 700 24px/1 "JetBrains Mono", monospace; color: #39ff88; }
+  .prompt span { color: #a8bdb1; }
+  .caret { display: inline-block; width: 13px; height: 26px; margin-left: 6px; vertical-align: -4px; background: #39ff88; }
+  .cmd { font: 500 24px/1 "JetBrains Mono", monospace; color: #a8bdb1; margin-bottom: 14px; }
+  .cmd b { color: #39ff88; }
+  h1 { margin: 0; font: 700 112px/0.95 "Space Grotesk", sans-serif; letter-spacing: -.045em; text-shadow: 0 0 40px rgba(57,255,136,.25); }
+  p { margin: 22px 0 0; font: 500 36px/1.25 "Space Grotesk", sans-serif; color: #a8bdb1; }
+  p em { font-style: normal; color: #39ff88; }
+  .chips { display: flex; gap: 12px; flex-wrap: wrap; }
+  .chips span { font: 500 20px/1 "JetBrains Mono", monospace; padding: 12px 16px; border-radius: 10px; color: #39ff88; background: rgba(57,255,136,.07); border: 1px solid rgba(57,255,136,.25); }
+  .bot { position: absolute; right: 70px; top: 95px; width: 340px; height: 440px; }
+  .ring { position: absolute; right: 40px; top: 100px; width: 400px; height: 400px; border-radius: 50%; border: 1.5px solid rgba(57,255,136,.25); box-shadow: inset 0 0 80px rgba(57,255,136,.12); }
 </style>
 </head>
 <body>
-  <div class="grid"></div>
+  <div class="dots"></div>
+  <div class="ring"></div>
   <div class="wrap">
-    <div class="top"><div class="mark">AS</div><div class="kicker">Portfolio &amp; CV</div></div>
+    <div class="prompt">ayush@dev<span>:~$</span><i class="caret"></i></div>
     <div>
+      <div class="cmd"><b>~$</b> whoami</div>
       <h1>Ayush Shaw</h1>
-      <p>B.Tech Computer Science &amp; Engineering student building across <em>software</em> and <em>hardware</em>.</p>
+      <p>CSE student who ships in <em>code</em> &amp; <em>hardware</em>.</p>
     </div>
-    <div class="chips"><span>Python</span><span>C++</span><span>Java</span><span>Applied AI</span><span>Robotics</span></div>
+    <div class="chips"><span>#python</span><span>#applied-ai</span><span>#web-apps</span><span>#robotics</span></div>
   </div>
+  <svg class="bot" viewBox="40 0 180 300" aria-hidden="true">
+    <defs>
+      <linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3832"/><stop offset="1" stop-color="#0f1512"/></linearGradient>
+      <linearGradient id="mh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0e1411"/><stop offset=".5" stop-color="#2a3731"/><stop offset="1" stop-color="#0e1411"/></linearGradient>
+      <radialGradient id="c" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#eafff3"/><stop offset=".35" stop-color="#39ff88"/><stop offset="1" stop-color="#0a5c34"/></radialGradient>
+      <filter id="g" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <g stroke="rgba(57,255,136,.3)" stroke-width="1.2">
+      <circle cx="72" cy="160" r="15" fill="url(#mh)"/><rect x="61" y="164" width="22" height="50" rx="10" fill="url(#m)"/>
+      <circle cx="188" cy="160" r="15" fill="url(#mh)"/><rect x="177" y="164" width="22" height="50" rx="10" fill="url(#m)"/>
+      <path d="M80 150 Q130 136 180 150 L172 236 Q130 254 88 236 Z" fill="url(#m)"/>
+      <rect x="116" y="126" width="28" height="22" rx="6" fill="url(#mh)"/>
+      <rect x="62" y="70" width="14" height="36" rx="6" fill="url(#mh)"/><rect x="184" y="70" width="14" height="36" rx="6" fill="url(#mh)"/>
+      <rect x="72" y="40" width="116" height="92" rx="38" fill="url(#m)"/>
+    </g>
+    <circle cx="130" cy="190" r="23" fill="none" stroke="#39ff88" stroke-opacity=".45" stroke-dasharray="4 5" stroke-width="1.4"/>
+    <circle cx="130" cy="190" r="14" fill="url(#c)" filter="url(#g)"/>
+    <line x1="130" y1="42" x2="130" y2="20" stroke="#4b5d54" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="130" cy="16" r="6" fill="#39ff88" filter="url(#g)"/>
+    <rect x="84" y="64" width="92" height="44" rx="22" fill="#030705" stroke="rgba(57,255,136,.5)" stroke-width="1.2"/>
+    <ellipse cx="112" cy="84" rx="7" ry="7" fill="#39ff88" filter="url(#g)"/>
+    <ellipse cx="148" cy="84" rx="7" ry="7" fill="#39ff88" filter="url(#g)"/>
+    <g fill="#39ff88" opacity=".7"><rect x="118" y="98" width="3" height="3" rx="1"/><rect x="123" y="98" width="3" height="3" rx="1"/><rect x="128.5" y="98" width="3" height="3" rx="1"/><rect x="134" y="98" width="3" height="3" rx="1"/><rect x="139" y="98" width="3" height="3" rx="1"/></g>
+  </svg>
 </body>
 </html>
