@@ -694,10 +694,20 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
 .js .reveal.is-visible { opacity: 1; transform: none; }
 
+/* Hero animates on load and never waits for scroll */
+.js .hero .reveal { transition: none; animation: rise 0.9s var(--ease) forwards; }
+.js .hero .reveal:nth-child(2) { animation-delay: 0.08s; }
+.js .hero .reveal:nth-child(3) { animation-delay: 0.16s; }
+.js .hero .reveal:nth-child(4) { animation-delay: 0.24s; }
+.js .hero .reveal:nth-child(5) { animation-delay: 0.32s; }
+.js .hero .reveal:nth-child(6) { animation-delay: 0.4s; }
+.js .hero .hero-card.reveal { animation-delay: 0.3s; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-  .js .reveal { opacity: 1; transform: none; }
+  .js .reveal, .js .hero .reveal { opacity: 1; transform: none; animation: none; }
   .js .reveal .ring-value { stroke-dashoffset: 0; }
 }
 

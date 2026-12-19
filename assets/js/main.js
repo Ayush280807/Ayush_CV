@@ -56,11 +56,12 @@
   }
 
   /* ---------- Reveal on scroll ---------- */
-  var reveals = $$(".reveal");
+  var reveals = $$(".reveal").filter(function (el) { return !el.closest(".hero"); });
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
+        // Reveal on entry, and anything already scrolled past (fast jumps).
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
           entry.target.classList.add("is-visible");
           io.unobserve(entry.target);
         }
