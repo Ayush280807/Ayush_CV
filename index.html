@@ -33,7 +33,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="/assets/css/ayu.css">
   <link rel="stylesheet" href="/assets/css/guitar.css">
@@ -112,6 +112,7 @@
   </header>
 
   <main id="main">
+    <div class="spine" aria-hidden="true"><i></i></div>
     <!-- Home -->
     <section class="hero" id="home" data-section="home" aria-labelledby="hero-title">
       <div class="container hero-grid">
@@ -119,7 +120,8 @@
           <p class="status reveal"><span class="pulse" aria-hidden="true"></span> Online · learning · open to internships, collabs, hackathons &amp; jam sessions</p>
           <p class="eyebrow reveal">B.Tech CSE (AI &amp; ML) · Techno Bengal Institute of Technology</p>
           <h1 class="hero-title reveal" id="hero-title">Ayush <span class="grad">Shaw</span></h1>
-          <p class="hero-roles reveal">Developer <i aria-hidden="true">·</i> Hardware builder <i aria-hidden="true">·</i> Designer <i aria-hidden="true">·</i> Guitarist</p>
+          <p class="hero-tag reveal">builds software that <em>thinks</em>, hardware that <em>moves</em>, and plays guitar in between.</p>
+          <p class="hero-roles reveal">Developer <i aria-hidden="true">/</i> Hardware builder <i aria-hidden="true">/</i> Designer <i aria-hidden="true">/</i> Guitarist</p>
           <p class="hero-intro reveal">
             I'm a 2nd-year, 3rd-semester student who builds both software and hardware: a paperless banking system with my friends,
             two Smart India Hackathon 2026 projects, a Python repair-service system, and a robotic car that won 1st prize at our college TechFest.
@@ -157,6 +159,9 @@
         <div class="hero-stage reveal">
           <div class="stage-glow" aria-hidden="true"></div>
           <div class="stage-ring" aria-hidden="true"></div>
+          <div class="annot annot-a" aria-hidden="true"><b>A Y U</b><small>your guide · scroll, I follow</small></div>
+          <div class="annot annot-b" aria-hidden="true"><b>v3</b><small>hand-drawn SVG · 100% vector</small></div>
+          <div class="dim dim-v" aria-hidden="true"><span>tall enough</span></div>
           <div class="ayu-slot" id="ayuSlot">
             <!-- A Y U, the site companion. One drawing: it lives here on load, then follows the visitor. -->
             <div class="ayu-host" id="ayu" data-mode="hero" data-side="right">
@@ -295,7 +300,7 @@
       <div class="container">
         <header class="section-head reveal">
           <p class="kicker"><span>01</span> About me</p>
-          <h2 id="about-title">The person behind the code.</h2>
+          <h2 id="about-title">The person behind the <em>code</em>.</h2>
         </header>
 
         <div class="about-grid">
@@ -374,7 +379,7 @@
       <div class="container">
         <header class="section-head reveal">
           <p class="kicker"><span>02</span> Education</p>
-          <h2 id="education-title">Academic journey.</h2>
+          <h2 id="education-title">Academic <em>journey</em>.</h2>
           <p class="section-lead">Consistent results from school to college, now specialising in AI &amp; ML.</p>
         </header>
 
@@ -464,7 +469,7 @@
       <div class="container">
         <header class="section-head reveal">
           <p class="kicker"><span>03</span> Skills</p>
-          <h2 id="skills-title">What I work with.</h2>
+          <h2 id="skills-title">What I <em>work</em> with.</h2>
           <p class="section-lead">Each note comes from my own projects, roles or certificates.</p>
         </header>
 
@@ -525,12 +530,12 @@
       <div class="container">
         <header class="section-head reveal">
           <p class="kicker"><span>04</span> Projects</p>
-          <h2 id="projects-title">Things I've built.</h2>
+          <h2 id="projects-title">Things I've <em>built</em>.</h2>
           <p class="section-lead">Hardware, AI and software, from hackathons, coursework, college fests and team projects.</p>
         </header>
 
-        <div class="project-grid">
-          <article class="glass project spot reveal" data-ayu-hover="project:Suryantra">
+        <div class="project-grid zigzag">
+          <div class="zz"><span class="zz-node" aria-hidden="true"><b>01</b></span><article class="glass project spot reveal" data-ayu-hover="project:Suryantra">
             <figure class="shot"><img src="/assets/img/projects/suryantra.webp" width="1280" height="740" loading="lazy" decoding="async" alt="Suryantra web app home page: smart solar-powered agarbatti drying and packaging."></figure>
             <div class="project-body">
               <div class="tags"><span class="tag tag-hw">Hardware</span><span class="tag">SIH 2026</span><span class="tag">Automation</span></div>
@@ -542,9 +547,9 @@
                 <a class="link" href="https://github.com/veridianbankin-maker/suryantra" target="_blank" rel="noopener noreferrer">Repository <span aria-hidden="true">↗</span></a>
               </div>
             </div>
-          </article>
+          </article></div>
 
-          <article class="glass project spot reveal" data-ayu-hover="project:PackSmart AI">
+          <div class="zz"><span class="zz-node" aria-hidden="true"><b>02</b></span><article class="glass project spot reveal" data-ayu-hover="project:PackSmart AI">
             <figure class="shot"><img src="/assets/img/projects/packsmart-ai.webp" width="1280" height="740" loading="lazy" decoding="async" alt="PackSmart AI home page: food packaging intelligence with a recommendation panel."></figure>
             <div class="project-body">
               <div class="tags"><span class="tag tag-live">Live</span><span class="tag">SIH 2026</span><span class="tag">AI</span></div>
@@ -555,9 +560,9 @@
                 <a class="link" href="https://packsmart-ai.base44.app/" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a>
               </div>
             </div>
-          </article>
+          </article></div>
 
-          <article class="glass project spot reveal" data-ayu-hover="project:Veridian Bank">
+          <div class="zz"><span class="zz-node" aria-hidden="true"><b>03</b></span><article class="glass project spot reveal" data-ayu-hover="project:Veridian Bank">
             <figure class="shot"><img src="/assets/img/projects/veridian-bank.webp" width="1280" height="740" loading="lazy" decoding="async" alt="Veridian Bank home page with navigation, a digital banking banner and quick services."></figure>
             <div class="project-body">
               <div class="tags"><span class="tag tag-live">Live</span><span class="tag">Team project</span><span class="tag">FinTech</span></div>
@@ -569,9 +574,9 @@
                 <a class="link" href="https://github.com/veridianbankin-maker/veridian-bank" target="_blank" rel="noopener noreferrer">Repository <span aria-hidden="true">↗</span></a>
               </div>
             </div>
-          </article>
+          </article></div>
 
-          <article class="glass project spot reveal" data-ayu-hover="project:the repair system">
+          <div class="zz"><span class="zz-node" aria-hidden="true"><b>04</b></span><article class="glass project spot reveal" data-ayu-hover="project:the repair system">
             <figure class="shot"><img src="/assets/img/projects/ersms.webp" width="1366" height="676" loading="lazy" decoding="async" alt="Electronics Repair Service Management System dashboard with job totals and charts."></figure>
             <div class="project-body">
               <div class="tags"><span class="tag tag-live">Shipped</span><span class="tag">College project</span><span class="tag">Python</span></div>
@@ -582,9 +587,9 @@
                 <a class="link" href="https://github.com/Ayush280807/Electronics-Repair-Service-Management-System" target="_blank" rel="noopener noreferrer">Repository <span aria-hidden="true">↗</span></a>
               </div>
             </div>
-          </article>
+          </article></div>
 
-          <article class="glass project project-row spot reveal" data-ayu-hover="project:the robotic car">
+          <div class="zz"><span class="zz-node" aria-hidden="true"><b>05</b></span><article class="glass project project-row spot reveal" data-ayu-hover="project:the robotic car">
             <div class="project-art" aria-hidden="true">
               <svg viewBox="0 0 64 64"><path d="M14 38h36l-4-12a4 4 0 0 0-3.8-2.8H21.8A4 4 0 0 0 18 26l-4 12Zm-2 0h40v8H12zM20 46v4m24-4v4M24 23V16m16 7V16m-20 0h24"/><circle cx="22" cy="42" r="2"/><circle cx="42" cy="42" r="2"/></svg>
             </div>
@@ -594,9 +599,9 @@
               <p>A prototype autonomous car my team built for our college TechFest. It won 1st prize, and with more work it could be used in many places.</p>
               <p class="no-links">No public repository or demo for this prototype.</p>
             </div>
-          </article>
+          </article></div>
 
-          <article class="glass project project-row spot reveal" data-ayu-hover="project:Guardian Glove">
+          <div class="zz"><span class="zz-node" aria-hidden="true"><b>06</b></span><article class="glass project project-row spot reveal" data-ayu-hover="project:Guardian Glove">
             <div class="project-art project-art-alt" aria-hidden="true">
               <svg viewBox="0 0 64 64"><path d="M22 56V30l-4-8a3 3 0 0 1 5.3-2.8L27 26V12a3 3 0 0 1 6 0v12-15a3 3 0 0 1 6 0v15-12a3 3 0 0 1 6 0v14-9a3 3 0 0 1 6 0v19c0 8-5 15-12 15H22Z"/><path d="M30 42l4 4 8-8"/></svg>
             </div>
@@ -606,7 +611,7 @@
               <p>A wearable safety glove for women. I'm building it right now; updates coming soon.</p>
               <p class="no-links">Code and demo will be shared when the prototype is ready.</p>
             </div>
-          </article>
+          </article></div>
         </div>
 
         <p class="center reveal">
@@ -620,7 +625,7 @@
       <div class="container">
         <header class="section-head reveal">
           <p class="kicker"><span>05</span> Achievements</p>
-          <h2 id="achievements-title">Milestones so far.</h2>
+          <h2 id="achievements-title">Milestones <em>so far</em>.</h2>
           <p class="section-lead">Prizes, results, roles and certificates from school to college.</p>
         </header>
 
@@ -666,7 +671,7 @@
       <div class="container">
         <header class="section-head reveal">
           <p class="kicker"><span>06</span> Interests &amp; hobbies</p>
-          <h2 id="interests-title">Off the keyboard.</h2>
+          <h2 id="interests-title">Off the <em>keyboard</em>.</h2>
           <p class="section-lead">The things that make me, me. Some of them won prizes; all of them keep me curious.</p>
         </header>
 
@@ -823,7 +828,7 @@
       <div class="container">
         <header class="section-head reveal">
           <p class="kicker"><span>07</span> Arcade</p>
-          <h2 id="arcade-title">Take a break. Play something.</h2>
+          <h2 id="arcade-title">Take a break. <em>Play</em> something.</h2>
           <p class="section-lead">Four mini games I built from scratch on an HTML canvas. Pick one and beat your best score (it stays saved on your device).</p>
         </header>
         <div class="arcade reveal">
@@ -832,6 +837,15 @@
             <button class="arc-card" type="button" data-game="snake"><span class="arc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18h9a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h9"/><circle cx="19" cy="6" r="1.5"/></svg></span><b>Snake</b><small>Eat, grow, survive</small></button>
             <button class="arc-card" type="button" data-game="sweeper"><span class="arc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="5" ry="6"/><path d="M12 8v12M7 11 3 9m4 5H3m4 3-4 2m14-8 4-2m-4 5h4m-4 3 4 2M10 6 8 3m6 3 2-3"/></svg></span><b>Bug Sweeper</b><small>Find the hidden bugs</small></button>
             <button class="arc-card" type="button" data-game="blocks"><span class="arc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><b>Block 2048</b><small>Merge Bit up to Unicorn</small></button>
+            <div class="arc-board" aria-label="Your best scores">
+              <p class="mini-title">Your bests · all games</p>
+              <ul id="arcBoard">
+                <li data-k="bubbles"><span>Bubble Shooter</span><b>–</b></li>
+                <li data-k="snake"><span>Snake</span><b>–</b></li>
+                <li data-k="sweeper"><span>Bug Sweeper</span><b>–</b></li>
+                <li data-k="blocks"><span>Block 2048</span><b>–</b></li>
+              </ul>
+            </div>
           </div>
           <div class="arcade-stage glass">
             <div class="arcade-hud">
@@ -862,7 +876,7 @@
         <div class="glass resume-card reveal">
           <div class="resume-copy">
             <p class="kicker"><span>08</span> Resume</p>
-            <h2 id="resume-title">The two-page version.</h2>
+            <h2 id="resume-title">The two-page <em>version</em>.</h2>
             <p class="section-lead">Education, skills, projects, achievements and roles on a clean A4 CV. Download the PDF, open it online, or print it.</p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="/cv/Ayush_Shaw_CV.pdf" download data-ayu-hover="cv">
@@ -892,7 +906,7 @@
       <div class="container">
         <header class="section-head reveal">
           <p class="kicker"><span>09</span> Contact</p>
-          <h2 id="contact-title">Let's build something.</h2>
+          <h2 id="contact-title">Let's build <em>something</em>.</h2>
           <p class="section-lead">Internship, collab, hackathon team-up or a jam session? Reach out. Email is the quickest.</p>
         </header>
 

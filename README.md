@@ -7,7 +7,7 @@ Personal portfolio and digital CV of **Ayush Shaw**, a B.Tech Computer Science a
 
 ## What's inside
 
-A charcoal and blue site with soft glass panels, an animated background, and **A Y U**, a big-headed cartoon companion who runs around the page and helps visitors find their way.
+A blueprint-style site: one glowing trace links every section and fills as you scroll, projects hang off it in a zigzag, the four games share one scoreboard, and the background reacts to the cursor (lines reach toward it, clicks send out a ripple). Guiding it all is **A Y U**, a big-headed cartoon companion who runs around the page and helps visitors find their way.
 
 | Section | Contents |
 |---|---|
@@ -24,7 +24,7 @@ A charcoal and blue site with soft glass panels, an animated background, and **A
 
 ### Interactive parts
 
-- **A Y U** (`assets/js/ayu.js`, `assets/css/ayu.css`): a hand-drawn SVG character. Eyes and head follow the cursor; it blinks, smiles, raises its brows, waves, points, nods, shrugs, hops and cheers. After the hero it runs along the side margins on wide screens and between the corners on smaller ones, and moves away from buttons, games and form fields. It comments on each section (with pauses so it never chatters), reacts to hovered links and cards, nods along to the guitar and cheers for arcade wins.
+- **A Y U** (`assets/js/ayu.js`, `assets/css/ayu.css`): a hand-drawn SVG character. Eyes and head follow the cursor; it blinks, smiles, raises its brows, waves, points, nods, shrugs, hops and cheers. Visitors can drag it anywhere, double-click an empty spot to call it over, and on wide screens it walks alongside the card being read. After the hero it runs along the side margins on wide screens and between the corners on smaller ones, and moves away from buttons, games and form fields. It comments on each section (with pauses so it never chatters), reacts to hovered links and cards, nods along to the guitar and cheers for arcade wins.
 - **Ask A Y U** (`Ctrl K`, the header button or a click on the character): a small panel with suggestion chips for About, Education, Skills, Projects, Hobbies, Interests, Talents, Achievements, Arcade, Resume, Guitar, GitHub, LinkedIn, Instagram, Twitter, Contact, Start tour and Help. Replies are written in advance from the page content; it is not an AI model and sends nothing anywhere. Quiet mode turns off unprompted comments.
 - **Optional tour**: ten stops with Previous, Next, Skip and Exit. It only starts when the visitor asks.
 - **Guitar** (`assets/js/guitar.js`): Web Audio plucked-string synthesis, no audio files. Standard tuning E A D G B E, 16 frets, chords, capo, "Perfect" auto-play and Jam Mode.
@@ -32,7 +32,7 @@ A charcoal and blue site with soft glass panels, an animated background, and **A
 
 ## Tech
 
-Plain HTML, CSS and JavaScript. No frameworks, no build step, no runtime dependencies and no third-party scripts. Fonts are Space Grotesk, Inter and JetBrains Mono from Google Fonts.
+Plain HTML, CSS and JavaScript. No frameworks, no build step, no runtime dependencies and no third-party scripts. Fonts are Bricolage Grotesque (headings), Instrument Serif (accents), Geist (body) and Geist Mono (labels) from Google Fonts.
 
 - Semantic, accessible markup: skip link, labelled navigation, keyboard-friendly menu, tabs and companion panel, visible focus styles, `prefers-reduced-motion` support (animations, the background network and typing effects switch off)
 - SEO: descriptive metadata, canonical URLs, Open Graph and Twitter cards, JSON-LD `Person` data, `robots.txt` and `sitemap.xml`

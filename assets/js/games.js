@@ -28,8 +28,16 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const best = {
     get: (k) => +(localStorage.getItem("arcade-best-" + k) || 0),
-    set: (k, v) => { try { localStorage.setItem("arcade-best-" + k, v); } catch (_) {} },
+    set: (k, v) => { try { localStorage.setItem("arcade-best-" + k, v); } catch (_) {} board(); document.dispatchEvent(new CustomEvent("arcade:best", { detail: { game: k, score: v } })); },
   };
+  /* one scoreboard shared by all four games */
+  function board(cur) {
+    document.querySelectorAll("#arcBoard li").forEach((li) => {
+      const v = best.get(li.dataset.k);
+      li.lastElementChild.textContent = v ? (li.dataset.k === "sweeper" ? v + "s" : String(v)) : "–";
+      if (cur) li.classList.toggle("is-on", li.dataset.k === cur);
+    });
+  }
   const roundRect = (x, y, w, h, r) => {
     ctx.beginPath();
     ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
@@ -146,7 +154,7 @@
       [[1, 1], [-1, -1]].forEach(([a]) => { ctx.beginPath(); ctx.arc(hx + dir[0] * 4 + ex * a, hy + dir[1] * 4 + ey * a, 3, 0, Math.PI * 2); ctx.fill(); });
       ctx.fillStyle = "#111";
       [[1], [-1]].forEach(([a]) => { ctx.beginPath(); ctx.arc(hx + dir[0] * 5 + ex * a, hy + dir[1] * 5 + ey * a, 1.5, 0, Math.PI * 2); ctx.fill(); });
-      if (paused) { ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.fillRect(0, 0, W, H); ctx.fillStyle = "#fff"; ctx.font = "600 28px Space Grotesk, sans-serif"; ctx.textAlign = "center"; ctx.fillText("Paused", W / 2, H / 2); }
+      if (paused) { ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.fillRect(0, 0, W, H); ctx.fillStyle = "#fff"; ctx.font = "600 28px Bricolage Grotesque, sans-serif"; ctx.textAlign = "center"; ctx.fillText("Paused", W / 2, H / 2); }
     }
     const KEYS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] };
     let sw = null;
@@ -337,9 +345,9 @@
       ctx.fillStyle = "#94a3b8"; roundRect(-6, -40, 12, 30, 4); ctx.fill(); ctx.restore();
       if (!shot) ball(SX, SY, cur);
       ball(SX + 70, SY + 14, next, 0.7);
-      ctx.fillStyle = "#cbd5e1"; ctx.font = "500 12px Space Grotesk, sans-serif"; ctx.textAlign = "left"; ctx.fillText("next", SX + 88, SY + 18);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "500 12px Bricolage Grotesque, sans-serif"; ctx.textAlign = "left"; ctx.fillText("next", SX + 88, SY + 18);
       ctx.fillText("level " + level, 12, BH - 14);
-      if (paused) { ctx.fillStyle = "rgba(0,0,0,.5)"; ctx.fillRect(0, 0, BW, BH); ctx.fillStyle = "#fff"; ctx.font = "600 28px Space Grotesk, sans-serif"; ctx.textAlign = "center"; ctx.fillText("Paused", BW / 2, BH / 2); }
+      if (paused) { ctx.fillStyle = "rgba(0,0,0,.5)"; ctx.fillRect(0, 0, BW, BH); ctx.fillStyle = "#fff"; ctx.font = "600 28px Bricolage Grotesque, sans-serif"; ctx.textAlign = "center"; ctx.fillText("Paused", BW / 2, BH / 2); }
     }
     const aimAt = (x, y) => { angle = clamp(Math.atan2(y - SY, x - SX), -Math.PI + 0.12, -0.12); };
     return {
@@ -443,7 +451,7 @@
           if (x.mine) bugIcon(px + 7, py + 7, C - 14);
           else if (x.n) {
             ctx.fillStyle = ["", "#38bdf8", "#4ade80", "#f87171", "#a78bfa", "#fbbf24", "#2dd4bf", "#e2e8f0", "#94a3b8"][x.n];
-            ctx.font = "700 20px Space Grotesk, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.font = "700 20px Bricolage Grotesque, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
             ctx.fillText(x.n, px + C / 2, py + C / 2 + 1);
           }
         }
@@ -582,8 +590,8 @@
         ctx.fillStyle = col; roundRect(-T / 2, -T / 2, T, T, 8); ctx.fill();
         ctx.fillStyle = "rgba(255,255,255,.16)"; roundRect(-T / 2, -T / 2, T, T * 0.35, 8); ctx.fill();
         ctx.fillStyle = ink; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.font = `700 ${t.v >= 1024 ? 26 : 30}px Space Grotesk, sans-serif`; ctx.fillText(t.v, 0, -6);
-        ctx.font = "500 12px Space Grotesk, sans-serif"; ctx.globalAlpha = 0.85; ctx.fillText(name, 0, 22); ctx.globalAlpha = 1;
+        ctx.font = `700 ${t.v >= 1024 ? 26 : 30}px Bricolage Grotesque, sans-serif`; ctx.fillText(t.v, 0, -6);
+        ctx.font = "500 12px Bricolage Grotesque, sans-serif"; ctx.globalAlpha = 0.85; ctx.fillText(name, 0, 22); ctx.globalAlpha = 1;
         ctx.restore();
       });
     }
@@ -612,6 +620,7 @@
     game && game.stop && game.stop();
     game = GAMES[id];
     document.querySelectorAll(".arc-card").forEach((b) => b.classList.toggle("on", b.dataset.game === id));
+    board(id);
     ui.title.textContent = game.title; ui.help.textContent = game.help;
     ui.s1l.textContent = game.stats[0]; ui.s2l.textContent = game.stats[1];
     ui.alt.hidden = true; ui.alt.classList.remove("on");

@@ -265,7 +265,7 @@
       reply: function () {
         return { text: "Ask in your own words or tap a suggestion. I know about:",
           list: ["About Ayush, personality and goals", "Education, skills and projects", "Hobbies, interests and talents", "Achievements, the arcade, resume and the guitar", "GitHub, LinkedIn, Instagram, Twitter and contact", "Start tour, or quiet mode if I talk too much"],
-          after: "I'm scripted from this site's content, not an AI, so I can't answer things that aren't here." };
+          after: "Tricks: drag me anywhere, or double-click an empty spot and I'll run there. I'm scripted from this site's content, not an AI, so I can't answer things that aren't here." };
       } }
   ];
   var CHIP_IDS = ["about", "education", "skills", "projects", "hobbies", "interests", "talents", "achievements", "arcade", "resume", "guitar", "github", "linkedin", "instagram", "twitter", "contact", "tour", "help"];
@@ -300,6 +300,8 @@
   /* where the companion stands on screen when it is out of the hero */
   var pos = { x: 0, y: 0 }, dest = { x: 0, y: 0 };
   var runPhase = 0, runSpeed = 0, runDir = 0;
+  var drag = null, dragEnd = -1e9, parkedUntil = 0, lastFollow = -1e9, visitT = 0;
+  var parked = function () { return now() < parkedUntil; };
 
   function headPoint() {
     var r = art.getBoundingClientRect();
@@ -372,6 +374,7 @@
 
   function locomote(dt) {
     if (mode === "hero") { runSpeed = 0; return false; }
+    if (drag && drag.on) return true;
     var dx = dest.x - pos.x, dy = dest.y - pos.y;
     var dist = Math.sqrt(dx * dx + dy * dy);
     if (dist < 0.6) {
@@ -626,7 +629,7 @@
     return false;
   }
   function checkClear() {
-    if (mode === "hero" || runSpeed > 0.15) return;
+    if (mode === "hero" || runSpeed > 0.15 || parked() || drag) return;
     if (layout.mode !== "dock") return;
     if (blocked(spot(side, vert))) goSpot(side === "right" ? "left" : "right", vert, true);
     else if (vert === "top" && !wantTop && !blocked(spot(side, "bottom"))) goSpot(side, "bottom", true);
@@ -641,7 +644,7 @@
   /* every so often, stretch the legs */
   (function wander() {
     setTimeout(function () {
-      if (!document.hidden && mode !== "hero" && !tour.active && bubble.hidden && panel.hidden && runSpeed === 0) roam();
+      if (!document.hidden && mode !== "hero" && !tour.active && bubble.hidden && panel.hidden && runSpeed === 0 && !parked()) roam();
       wander();
     }, 14000 + Math.random() * 12000);
   })();
@@ -789,6 +792,7 @@
     var el = e.target.closest("[data-ayu-hover], .btn, .link, .social, .s-card, .spot, .g-btn, .site-nav a");
     if (!el || el === lastHoverEl || host.contains(el) || panel.contains(el)) return;
     lastHoverEl = el;
+    followCard(el);
     var r = el.getBoundingClientRect();
     lookAt = { x: r.left + r.width / 2, y: r.top + Math.min(r.height / 2, 60), until: now() + 1500 };
     kick();
@@ -805,13 +809,104 @@
     if (lastHoverEl && (!e.relatedTarget || !lastHoverEl.contains(e.relatedTarget))) lastHoverEl = null;
   });
 
+  /* ================================================================
+     Hands-on: carry it, call it over, it walks to what you read
+     ================================================================ */
+  var DROP_LINES = ["Wheee! Nice spot.", "Okay, I'll hang out here for a bit.", "Smooth landing!", "Ha, that tickles. Right here then.", "New view, I like it."];
+  var CALL_LINES = ["On my way!", "Coming!", "You called?", "Zoom zoom!"];
+  function sendTo(x, y, sd) {
+    dest.x = clamp(x, 4, window.innerWidth - layout.w - 4);
+    dest.y = clamp(y, headerH() + 4, window.innerHeight - layout.h - 6);
+    if (sd) { side = sd; host.setAttribute("data-side", sd); }
+    host.setAttribute("data-vert", dest.y < headerH() + 140 ? "below" : "above");
+    host.classList.remove("is-faded");
+    kick();
+  }
+  function followCard(el) {
+    if (layout.mode !== "side" || mode === "hero" || tour.active || parked() || drag) return;
+    var card = el.closest(".zz, .glass, .arc-card, .h-card, .cert");
+    if (!card || now() - lastFollow < 1400) return;
+    var r = card.getBoundingClientRect();
+    var y = clamp(r.top + Math.min(40, r.height / 4), headerH() + 18, window.innerHeight - layout.h - 10);
+    var sd = r.left + r.width / 2 < window.innerWidth / 2 ? "left" : "right";
+    if (Math.abs(y - pos.y) < 70 && sd === side) return;
+    lastFollow = now();
+    sendTo(spot(sd, "top").x, y, sd);
+  }
+  figure.style.touchAction = "none";
+  figure.addEventListener("pointerdown", function (e) {
+    if (mode === "hero" || tour.active || e.button > 0) return;
+    drag = { x: e.clientX, y: e.clientY, ox: e.clientX - pos.x, oy: e.clientY - pos.y, id: e.pointerId, on: false, lx: e.clientX };
+  });
+  document.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    if (!drag.on) {
+      if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 7) return;
+      drag.on = true;
+      try { figure.setPointerCapture(drag.id); } catch (_) {}
+      host.classList.add("is-dragging");
+      hideBubble();
+      setExpr("o");
+      art.classList.add("brows-up");
+    }
+    pos.x = dest.x = clamp(e.clientX - drag.ox, 0, window.innerWidth - layout.w);
+    pos.y = dest.y = clamp(e.clientY - drag.oy, headerH(), window.innerHeight - layout.h);
+    host.style.transform = "translate(" + pos.x.toFixed(1) + "px," + pos.y.toFixed(1) + "px)";
+    runSpeed = 0.7; runDir = e.clientX >= drag.lx ? 1 : -1; runPhase += 0.35; drag.lx = e.clientX;
+    kick();
+  });
+  function endDrag() {
+    if (!drag) return;
+    var was = drag.on;
+    drag = null;
+    if (!was) return;
+    dragEnd = now();
+    parkedUntil = now() + 45000;
+    runSpeed = 0;
+    host.classList.remove("is-dragging");
+    art.classList.remove("brows-up");
+    side = pos.x + layout.w / 2 < window.innerWidth / 2 ? "left" : "right";
+    host.setAttribute("data-side", side);
+    host.setAttribute("data-vert", pos.y < headerH() + 140 ? "below" : "above");
+    play("hop");
+    say(pick("drop", DROP_LINES), { expr: "grin" });
+  }
+  document.addEventListener("pointerup", endDrag);
+  document.addEventListener("pointercancel", endDrag);
+
+  /* double-click empty space: it runs over, then heads back after a while */
+  document.addEventListener("dblclick", function (e) {
+    if (mode === "hero" || tour.active || !e.target.closest) return;
+    if (e.target.closest("p, h1, h2, h3, h4, li, dd, dt, a, button, input, textarea, select, label, canvas, img, .glass, .ayu-host, .ayu-panel, .music, .tag")) return;
+    var sel = window.getSelection && window.getSelection();
+    if (sel && sel.removeAllRanges) sel.removeAllRanges();
+    sendTo(e.clientX - layout.w / 2, e.clientY - layout.h + 8, e.clientX < window.innerWidth / 2 ? "left" : "right");
+    parkedUntil = now() + 9000;
+    say(pick("call", CALL_LINES), { expr: "grin" });
+    clearTimeout(visitT);
+    visitT = setTimeout(function () { if (!drag && !parked() && mode !== "hero") goSpot(side, layout.mode === "side" ? "mid" : "bottom", true); }, 9500);
+  });
+
+  /* a click on empty space: a quick look */
+  document.addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "mouse" || !e.target.closest || e.target.closest("a, button, input, textarea, .ayu-host, .ayu-panel")) return;
+    lookAt = { x: e.clientX, y: e.clientY, until: now() + 1200 };
+    brows("brows-up", 500);
+    kick();
+  }, { passive: true });
+
+  /* new best score in any game */
+  document.addEventListener("arcade:best", function () {
+    if (!quiet) { setExpr("grin", 1600); play("cheer"); }
+  });
+
   /* section awareness: a line after a short dwell, first visits first */
   var seen = {};
   var dwellT = 0;
   var currentSection = "home";
   document.addEventListener("site:section", function (e) {
     currentSection = e.detail.id;
-    if (Math.random() < 0.6) setTimeout(function () { if (bubble.hidden || !persistent) roam(); }, 300);
+    if (Math.random() < 0.6 && !parked()) setTimeout(function () { if (bubble.hidden || !persistent) roam(); }, 300);
     clearTimeout(dwellT);
     var id = currentSection;
     dwellT = setTimeout(function () {
@@ -856,7 +951,7 @@
 
   /* figure: click or tap to talk */
   figure.addEventListener("click", function () {
-    if (tour.active) return;
+    if (tour.active || now() - dragEnd < 350) return;
     setExpr("grin", 1000);
     if (panel.hidden) { play("wave"); openPanel(); } else closePanel();
   });

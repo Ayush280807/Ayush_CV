@@ -162,3 +162,9 @@
   .ayu-host.is-moving { transition: none; }
 }
 @media print { .ayu-host, .ayu-panel { display: none !important; } }
+
+/* carried around */
+.ayu-host:not([data-mode="hero"]) .ayu-figure { cursor: grab; }
+.ayu-host.is-dragging .ayu-figure { cursor: grabbing; filter: drop-shadow(0 22px 26px rgba(0,0,0,.55)) drop-shadow(0 0 24px rgba(56,189,248,.45)); }
+.ayu-host.is-dragging .ayu-figure svg { transform: rotate(-6deg) scale(1.05); transition: transform .15s; }
+.ayu-host.is-dragging .a-shadow { opacity: 0; }

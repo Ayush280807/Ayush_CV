@@ -131,14 +131,23 @@
   var canvas = $(".net-canvas");
   if (canvas && canvas.getContext && !reduceMotion.matches) {
     var ctx = canvas.getContext("2d");
-    var dots = [];
+    var dots = [], pulses = [];
     var w = 0, h = 0, dpr = 1, raf = 0, running = false;
+    var mouse = { x: -999, y: -999 };
+    document.addEventListener("pointermove", function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+    document.addEventListener("pointerleave", function () { mouse.x = mouse.y = -999; });
+    /* click on empty background: a ripple that pushes the dots away */
+    document.addEventListener("pointerdown", function (e) {
+      if (e.target.closest && e.target.closest("a, button, input, textarea, select, canvas, label, .glass, .ayu-host, .ayu-panel, .music")) return;
+      pulses.push({ x: e.clientX, y: e.clientY, r: 0 });
+      if (pulses.length > 4) pulses.shift();
+    }, { passive: true });
     var size = function () {
       dpr = Math.min(2, window.devicePixelRatio || 1);
       w = window.innerWidth; h = window.innerHeight;
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = Math.round(Math.min(56, (w * h) / 26000));
+      var count = Math.round(Math.min(70, (w * h) / 22000));
       dots = [];
       for (var i = 0; i < count; i++) {
         dots.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.18, vy: (Math.random() - 0.5) * 0.18 });
@@ -146,11 +155,33 @@
     };
     var frame = function () {
       ctx.clearRect(0, 0, w, h);
+      for (var p = pulses.length - 1; p >= 0; p--) {
+        var pu = pulses[p];
+        pu.r += 7;
+        var al = Math.max(0, 1 - pu.r / 420);
+        ctx.strokeStyle = "rgba(125,211,252," + (0.5 * al).toFixed(3) + ")";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(pu.x, pu.y, pu.r, 0, 6.2832); ctx.stroke();
+        if (al <= 0) pulses.splice(p, 1);
+      }
       for (var i = 0; i < dots.length; i++) {
         var a = dots[i];
+        for (var q = 0; q < pulses.length; q++) {
+          var px = a.x - pulses[q].x, py = a.y - pulses[q].y, pd = Math.sqrt(px * px + py * py) || 1;
+          if (Math.abs(pd - pulses[q].r) < 24) { a.vx += px / pd * 0.6; a.vy += py / pd * 0.6; }
+        }
+        var mx = a.x - mouse.x, my = a.y - mouse.y, md = mx * mx + my * my;
+        if (md < 32000) {
+          ctx.strokeStyle = "rgba(125,211,252," + (0.35 * (1 - md / 32000)).toFixed(3) + ")";
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        }
+        a.vx *= 0.985; a.vy *= 0.985;
+        if (Math.abs(a.vx) < 0.06) a.vx += (Math.random() - 0.5) * 0.04;
+        if (Math.abs(a.vy) < 0.06) a.vy += (Math.random() - 0.5) * 0.04;
         a.x += a.vx; a.y += a.vy;
-        if (a.x < 0 || a.x > w) a.vx *= -1;
-        if (a.y < 0 || a.y > h) a.vy *= -1;
+        if (a.x < 0 || a.x > w) { a.vx *= -1; a.x = Math.max(0, Math.min(w, a.x)); }
+        if (a.y < 0 || a.y > h) { a.vy *= -1; a.y = Math.max(0, Math.min(h, a.y)); }
         for (var j = i + 1; j < dots.length; j++) {
           var b = dots[j];
           var dx = a.x - b.x, dy = a.y - b.y;
@@ -173,6 +204,40 @@
     window.addEventListener("resize", function () { clearTimeout(resizeT); resizeT = setTimeout(size, 200); }, { passive: true });
     document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
   }
+
+  /* ---------- Trace through the sections, and a HUD readout ---------- */
+  var spine = $(".spine"), spineFill = spine && spine.firstElementChild;
+  var heads = Array.prototype.slice.call(document.querySelectorAll("[data-section]"));
+  var hud = document.createElement("div");
+  hud.className = "hud"; hud.setAttribute("aria-hidden", "true");
+  var hudXY = document.createElement("span"), hudSec = document.createElement("span"), hudPct = document.createElement("span");
+  hud.appendChild(hudXY); hud.appendChild(hudSec); hud.appendChild(hudPct);
+  document.body.appendChild(hud);
+  var pad = function (n) { return ("000" + Math.max(0, Math.round(n))).slice(-4); };
+  var setHud = function (el, label, val) { el.textContent = label + " "; var b = document.createElement("b"); b.textContent = val; el.appendChild(b); };
+  document.addEventListener("pointermove", function (e) { setHud(hudXY, "x", pad(e.clientX) + "  y " + pad(e.clientY + window.scrollY)); }, { passive: true });
+  setHud(hudXY, "x", "0000  y 0000");
+  var trace = function () {
+    var doc = document.documentElement, max = doc.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? window.scrollY / max : 0;
+    setHud(hudPct, "scroll", Math.round(pct * 100) + "%");
+    var cur = "home";
+    heads.forEach(function (sec) {
+      var r = sec.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.6) { sec.classList.add("is-lit"); cur = sec.id; }
+      else sec.classList.remove("is-lit");
+    });
+    setHud(hudSec, "§", cur);
+    if (spine && spineFill) {
+      var sr = spine.getBoundingClientRect();
+      var f = (window.innerHeight * 0.6 - sr.top) / (sr.height || 1);
+      spineFill.style.setProperty("--fill", (Math.max(0, Math.min(1, f)) * 100).toFixed(2) + "%");
+    }
+  };
+  var traceQ = false;
+  window.addEventListener("scroll", function () { if (!traceQ) { traceQ = true; requestAnimationFrame(function () { traceQ = false; trace(); }); } }, { passive: true });
+  window.addEventListener("resize", trace, { passive: true });
+  trace();
 
   /* ---------- Message form: opens the visitor's email app ---------- */
   var form = $("#msgForm");
