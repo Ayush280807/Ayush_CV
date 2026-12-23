@@ -221,19 +221,19 @@
     var doc = document.documentElement, max = doc.scrollHeight - window.innerHeight;
     var pct = max > 0 ? window.scrollY / max : 0;
     setHud(hudPct, "scroll", Math.round(pct * 100) + "%");
-    var cur = "home";
     heads.forEach(function (sec) {
       var r = sec.getBoundingClientRect();
-      if (r.top < window.innerHeight * 0.6) { sec.classList.add("is-lit"); cur = sec.id; }
+      if (r.top < window.innerHeight * 0.6) sec.classList.add("is-lit");
       else sec.classList.remove("is-lit");
     });
-    setHud(hudSec, "§", cur);
+    setHud(hudSec, "§", activeId || "home");
     if (spine && spineFill) {
       var sr = spine.getBoundingClientRect();
       var f = (window.innerHeight * 0.6 - sr.top) / (sr.height || 1);
       spineFill.style.setProperty("--fill", (Math.max(0, Math.min(1, f)) * 100).toFixed(2) + "%");
     }
   };
+  document.addEventListener("site:section", function (e) { setHud(hudSec, "§", e.detail.id); });
   var traceQ = false;
   window.addEventListener("scroll", function () { if (!traceQ) { traceQ = true; requestAnimationFrame(function () { traceQ = false; trace(); }); } }, { passive: true });
   window.addEventListener("resize", trace, { passive: true });

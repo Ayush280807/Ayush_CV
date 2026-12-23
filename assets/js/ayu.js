@@ -265,7 +265,7 @@
       reply: function () {
         return { text: "Ask in your own words or tap a suggestion. I know about:",
           list: ["About Ayush, personality and goals", "Education, skills and projects", "Hobbies, interests and talents", "Achievements, the arcade, resume and the guitar", "GitHub, LinkedIn, Instagram, Twitter and contact", "Start tour, or quiet mode if I talk too much"],
-          after: "Tricks: drag me anywhere, or double-click an empty spot and I'll run there. I'm scripted from this site's content, not an AI, so I can't answer things that aren't here." };
+          after: "Tricks: drag me anywhere (or focus me and use the arrow keys), or double-click an empty spot and I'll run there. I'm scripted from this site's content, not an AI, so I can't answer things that aren't here." };
       } }
   ];
   var CHIP_IDS = ["about", "education", "skills", "projects", "hobbies", "interests", "talents", "achievements", "arcade", "resume", "guitar", "github", "linkedin", "instagram", "twitter", "contact", "tour", "help"];
@@ -339,6 +339,7 @@
     } else {
       tgt.ex = 0; tgt.ey = 1; tgt.hr = 0; tgt.hx = 0; tgt.hy = 0; tgt.lean = 0;
     }
+    if (tucked && mode === "dock") tgt.lean = side === "right" ? -9 : 9;
     tgt.aLs = 0; tgt.aLe = 0; tgt.aRs = 0; tgt.aRe = 0; tgt.lL = 0; tgt.lR = 0; tgt.bob = 0;
     if (runSpeed > 0.15) {
       /* running: legs and arms swing in opposition, body bobs and leans in */
@@ -498,49 +499,72 @@
   var side = "right";
   var vert = "bottom";
   var inHero = true;
-  var wantTop = false;
+  var tucked = false;              // leaning in from the screen edge
   var layout = {};
   var headerH = function () { var hd = $(".site-header"); return hd ? hd.offsetHeight : 64; };
 
   function measure() {
-    var w = window.innerWidth, ih = window.innerHeight;
+    var w = document.documentElement.clientWidth, ih = window.innerHeight;
     var cw = Math.min(w - 40, 1120);
     var gutter = (w - cw) / 2;
-    var fw = Math.min(clamp(ih * 0.3, 170, 250) * 200 / 292, gutter - 14);
+    /* the margin beside the content: from about 1265px wide it fits there and covers nothing */
+    var fw = Math.min(clamp(ih * 0.3, 170, 250) * 200 / 292, gutter - 8);
     var h = fw * 292 / 200;
-    if (ih >= 560 && h >= 170) return { mode: "side", h: h, w: fw, gutter: gutter, edge: (gutter - fw) / 2 };
+    if (ih >= 480 && fw >= 62) return { mode: "side", h: h, w: fw, gutter: gutter, edge: (gutter - fw) / 2 };
     h = w < 600 ? 104 : 132;
     return { mode: "dock", h: h, w: h * 200 / 292, gutter: gutter, edge: w < 600 ? 8 : 14 };
   }
 
   function spot(sd, vt) {
     var L = layout, top = headerH() + 18, bottom = window.innerHeight - L.h - 10;
-    var x = sd === "right" ? window.innerWidth - L.edge - L.w : L.edge;
+    var x = sd === "right" ? document.documentElement.clientWidth - L.edge - L.w : L.edge;
     var y = vt === "top" ? top : vt === "mid" ? (top + bottom) / 2 : bottom;
     return { x: x, y: Math.max(top, y), left: x, top: y, right: x + L.w, bottom: y + L.h, width: L.w, height: L.h };
   }
 
   function goSpot(prefSide, prefVert, run) {
     if (mode === "hero") return;
-    var sides = prefSide === "left" ? ["left", "right"] : ["right", "left"];
-    var verts = [prefVert, "bottom", "mid", "top"].filter(function (v, i, a) { return a.indexOf(v) === i; });
-    if (layout.mode === "dock") verts = prefVert === "top" ? ["top", "bottom"] : ["bottom", "top"];
-    var pick = null;
-    for (var i = 0; i < verts.length && !pick; i++) {
-      for (var j = 0; j < sides.length && !pick; j++) {
-        var s = spot(sides[j], verts[i]);
-        if (layout.mode === "side" || !document.elementsFromPoint || !blocked(s)) pick = { s: s, side: sides[j], vert: verts[i] };
-      }
-    }
-    host.classList.toggle("is-faded", !pick);
-    if (!pick) pick = { s: spot("right", "bottom"), side: "right", vert: "bottom" };
-    side = pick.side; vert = pick.vert;
+    vert = prefVert;
+    if (layout.mode === "dock") { goClear(prefSide, spot(prefSide, prefVert).y, run); return; }
+    var s = spot(prefSide, prefVert);
+    settle(prefSide, s.x, s.y, false, run);
+  }
+
+  function settle(sd, x, y, tuck, run) {
+    side = sd; tucked = tuck;
     host.setAttribute("data-side", side);
-    host.setAttribute("data-vert", vert === "top" ? "below" : "above");
-    dest.x = pick.s.x; dest.y = pick.s.y;
+    host.setAttribute("data-vert", y < headerH() + 140 ? "below" : "above");
+    dest.x = x; dest.y = y;
+    fitBubble();
     if (!run) { pos.x = dest.x; pos.y = dest.y; host.style.transform = "translate(" + pos.x + "px," + pos.y + "px)"; }
     placePanel();
     kick();
+  }
+
+  /* Small screens have no free margin. Try places down both edges and take the
+     one that hides the least; if every place would hide something, lean in
+     from the edge instead and leave the text readable. */
+  function goClear(prefSide, prefY, run) {
+    var L = layout, vw = document.documentElement.clientWidth, ih = window.innerHeight;
+    var top = headerH() + 12, bottom = Math.max(top, ih - L.h - 10);
+    var pickBest = function (inset) {
+      var found = null;
+      for (var j = 0; j < 2; j++) {
+        var sd = j ? (prefSide === "left" ? "right" : "left") : prefSide;
+        var x = sd === "right" ? vw - L.w - inset : inset;
+        for (var i = 0; i < 7; i++) {
+          var y = top + (bottom - top) * i / 6;
+          var cover = covers(Math.max(0, x), y, Math.min(vw, x + L.w), y + L.h);
+          var cost = cover * 100 + Math.abs(y - prefY) / ih * 40 + j * 12;
+          if (!found || cost < found.cost) found = { cost: cost, cover: cover, side: sd, x: x, y: y };
+        }
+      }
+      return found;
+    };
+    var best = pickBest(L.edge);
+    var tuck = best.cover > 0 && bubble.hidden && !tour.active;
+    if (tuck) best = pickBest(-L.w * 0.6);
+    settle(best.side, best.x, best.y, tuck, run);
   }
 
   /* wander somewhere new: a different height, sometimes the other side */
@@ -548,7 +572,6 @@
     if (mode === "hero" || tour.active && !force) return;
     var verts = layout.mode === "side" ? ["top", "mid", "bottom"] : ["bottom", "bottom", "top"];
     var v = verts[Math.floor(Math.random() * verts.length)];
-    wantTop = v === "top";
     if (v === vert && layout.mode === "side") v = vert === "bottom" ? "mid" : "bottom";
     var s = Math.random() < (layout.mode === "side" ? 0.3 : 0.45) ? (side === "right" ? "left" : "right") : side;
     goSpot(s, v, true);
@@ -556,7 +579,7 @@
 
   function onArrive() {
     setExpr("smile", 600);
-    if (!reduce.matches && Math.random() < 0.35 && !gesture) play(Math.random() < 0.5 ? "hop" : "wave");
+    if (!reduce.matches && !tucked && Math.random() < 0.35 && !gesture) play(Math.random() < 0.5 ? "hop" : "wave");
   }
 
   function applyLayout() {
@@ -612,27 +635,43 @@
   }, { passive: true });
   layout = measure();
 
-  /* is any control under this rectangle? */
+  /* how much a rectangle would hide: 0 nothing, 1 text or a picture, 3 a control */
   var INTERACTIVE = "a, button, input, textarea, select, label, summary, canvas, [role='button'], .fret-cell, .strum-zone, .g-btn, .jam-pad";
-  function blocked(r) {
-    var pts = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + 6, r.top + 6], [r.right - 6, r.top + 6], [r.left + 6, r.bottom - 6], [r.right - 6, r.bottom - 6]];
-    for (var i = 0; i < pts.length; i++) {
-      var x = pts[i][0], y = pts[i][1];
-      if (x < 0 || y < 0 || x > window.innerWidth || y > window.innerHeight) continue;
-      var stack = document.elementsFromPoint(x, y);
-      for (var j = 0; j < stack.length; j++) {
-        var el = stack[j];
-        if (host.contains(el) || panel.contains(el)) continue;
-        if (el.closest && el.closest(INTERACTIVE)) return true;
+  function hasTextIn(el, l, t, r, b) {
+    for (var n = el.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType !== 3 || !n.nodeValue.trim()) continue;
+      var range = document.createRange();
+      range.selectNodeContents(n);
+      var rects = range.getClientRects();
+      for (var i = 0; i < rects.length; i++) {
+        var q = rects[i];
+        if (q.left < r && q.right > l && q.top < b && q.bottom > t) return true;
       }
     }
     return false;
   }
+  function covers(l, t, r, b) {
+    if (!document.elementsFromPoint) return 0;
+    var seen = [], worst = 0;
+    for (var i = 0; i < 3; i++) {
+      for (var j = 0; j < 5; j++) {
+        var stack = document.elementsFromPoint(l + 2 + (r - l - 4) * i / 2, t + 2 + (b - t - 4) * j / 4);
+        for (var k = 0; k < stack.length; k++) {
+          var el = stack[k];
+          if (seen.indexOf(el) >= 0 || host.contains(el) || panel.contains(el)) continue;
+          seen.push(el);
+          if (el.closest(INTERACTIVE)) return 3;
+          if (el.tagName === "IMG" || hasTextIn(el, l, t, r, b)) worst = 1;
+        }
+      }
+    }
+    return worst;
+  }
+  /* after a scroll: stay if the spot is still free, otherwise find a better one */
   function checkClear() {
-    if (mode === "hero" || runSpeed > 0.15 || parked() || drag) return;
-    if (layout.mode !== "dock") return;
-    if (blocked(spot(side, vert))) goSpot(side === "right" ? "left" : "right", vert, true);
-    else if (vert === "top" && !wantTop && !blocked(spot(side, "bottom"))) goSpot(side, "bottom", true);
+    if (mode !== "dock" || runSpeed > 0.15 || parked() || drag || !panel.hidden) return;
+    if (!tucked && !covers(dest.x, dest.y, dest.x + layout.w, dest.y + layout.h)) return;
+    goClear(side, dest.y, true);
   }
   var scrollT = 0;
   window.addEventListener("scroll", function () {
@@ -664,6 +703,7 @@
   var lastSpoke = -1e9;
   var bubbleHeld = false;
   var persistent = false;
+  var fullText = "";
 
   function stopTalking() {
     talking = false;
@@ -695,6 +735,7 @@
     clearTimeout(typeTimer); clearTimeout(hideTimer);
     persistent = !!opts.persist;
     bubble.hidden = false;
+    if (tucked) goClear(side, dest.y, true);
     bubble.style.animation = "none";
     void bubble.offsetWidth;
     bubble.style.animation = "";
@@ -708,6 +749,8 @@
         stepsEl.appendChild(dot);
       }
     }
+    fullText = text;
+    fitBubble();
     if (!opts.expr) opts.expr = /!/.test(text) ? "grin" : "smile";
     if (/\?/.test(text)) brows("brows-up", 1400);
     live.textContent = "A Y U: " + text;
@@ -731,6 +774,34 @@
     if (opts.gesture) play(opts.gesture);
     return true;
   }
+  /* measured with the full line, so it stays put while the text types out */
+  function fitBubble() {
+    if (bubble.hidden) return;
+    var shown = sayEl.textContent;
+    sayEl.textContent = fullText;
+    bubble.style.marginLeft = bubble.style.marginRight = bubble.style.marginTop = "";
+    bubble.style.minWidth = "";
+    placeBubble();
+    sayEl.textContent = shown;
+  }
+  function placeBubble() {
+    if (mode === "hero") {
+      /* low screens: lift it so the buttons are not cut off */
+      var fig = figure.getBoundingClientRect(), top = fig.top + fig.height * 0.58;
+      var low = top + bubble.offsetHeight + 12 - window.innerHeight;
+      if (low > 0 && fig.top >= 0) bubble.style.marginTop = -Math.min(low, fig.height * 0.4).toFixed(0) + "px";
+      return;
+    }
+    var bw = bubble.offsetWidth, bh = bubble.offsetHeight, vw = document.documentElement.clientWidth;
+    var over = dest.y - bh - 12 >= headerH(), under = dest.y + layout.h + bh + 12 <= window.innerHeight;
+    if (!over && under) host.setAttribute("data-vert", "below");
+    else if (over && !under) host.setAttribute("data-vert", "above");
+    bubble.style.minWidth = bw + "px";
+    var left = side === "right" ? dest.x + layout.w - bw : dest.x;
+    var shift = clamp(left, 8, Math.max(8, vw - bw - 8)) - left;
+    if (side === "right") bubble.style.marginRight = -shift + "px";
+    else bubble.style.marginLeft = shift + "px";
+  }
   function scheduleHide(ms) {
     clearTimeout(hideTimer);
     hideTimer = setTimeout(function () { if (bubbleHeld) scheduleHide(2500); else hideBubble(); }, ms);
@@ -740,6 +811,8 @@
     if (talking) stopTalking();
     bubble.hidden = true;
     persistent = false;
+    clearTimeout(scrollT);
+    scrollT = setTimeout(checkClear, 400);
   }
   bubble.addEventListener("pointerenter", function () { bubbleHeld = true; });
   bubble.addEventListener("pointerleave", function () { bubbleHeld = false; });
@@ -815,15 +888,16 @@
   var DROP_LINES = ["Wheee! Nice spot.", "Okay, I'll hang out here for a bit.", "Smooth landing!", "Ha, that tickles. Right here then.", "New view, I like it."];
   var CALL_LINES = ["On my way!", "Coming!", "You called?", "Zoom zoom!"];
   function sendTo(x, y, sd) {
-    dest.x = clamp(x, 4, window.innerWidth - layout.w - 4);
+    tucked = false;
+    dest.x = clamp(x, 4, document.documentElement.clientWidth - layout.w - 4);
     dest.y = clamp(y, headerH() + 4, window.innerHeight - layout.h - 6);
     if (sd) { side = sd; host.setAttribute("data-side", sd); }
     host.setAttribute("data-vert", dest.y < headerH() + 140 ? "below" : "above");
-    host.classList.remove("is-faded");
+    fitBubble();
     kick();
   }
   function followCard(el) {
-    if (layout.mode !== "side" || mode === "hero" || tour.active || parked() || drag) return;
+    if (mode === "hero" || tour.active || parked() || drag || !bubble.hidden && persistent) return;
     var card = el.closest(".zz, .glass, .arc-card, .h-card, .cert");
     if (!card || now() - lastFollow < 1400) return;
     var r = card.getBoundingClientRect();
@@ -831,7 +905,8 @@
     var sd = r.left + r.width / 2 < window.innerWidth / 2 ? "left" : "right";
     if (Math.abs(y - pos.y) < 70 && sd === side) return;
     lastFollow = now();
-    sendTo(spot(sd, "top").x, y, sd);
+    if (layout.mode === "dock") goClear(sd, y, true);
+    else sendTo(spot(sd, "top").x, y, sd);
   }
   figure.style.touchAction = "none";
   figure.addEventListener("pointerdown", function (e) {
@@ -843,6 +918,7 @@
     if (!drag.on) {
       if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 7) return;
       drag.on = true;
+      tucked = false;
       try { figure.setPointerCapture(drag.id); } catch (_) {}
       host.classList.add("is-dragging");
       hideBubble();
@@ -871,6 +947,14 @@
     play("hop");
     say(pick("drop", DROP_LINES), { expr: "grin" });
   }
+  figure.addEventListener("keydown", function (e) {
+    var step = { ArrowLeft: [-60, 0], ArrowRight: [60, 0], ArrowUp: [0, -60], ArrowDown: [0, 60] }[e.key];
+    if (!step || mode === "hero" || tour.active) return;
+    e.preventDefault();
+    var x = dest.x + step[0];
+    parkedUntil = now() + 45000;
+    sendTo(x, dest.y + step[1], x + layout.w / 2 < window.innerWidth / 2 ? "left" : "right");
+  });
   document.addEventListener("pointerup", endDrag);
   document.addEventListener("pointercancel", endDrag);
 

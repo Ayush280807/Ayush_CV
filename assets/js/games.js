@@ -26,10 +26,18 @@
 
   const rand = (n) => Math.floor(Math.random() * n);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const memory = {};                       // used when the browser blocks localStorage
   const best = {
-    get: (k) => +(localStorage.getItem("arcade-best-" + k) || 0),
-    set: (k, v) => { try { localStorage.setItem("arcade-best-" + k, v); } catch (_) {} board(); document.dispatchEvent(new CustomEvent("arcade:best", { detail: { game: k, score: v } })); },
+    get: (k) => { try { const v = localStorage.getItem("arcade-best-" + k); if (v !== null) return +v || 0; } catch (_) {} return memory[k] || 0; },
+    set: (k, v) => { memory[k] = v; try { localStorage.setItem("arcade-best-" + k, v); } catch (_) {} board(); },
   };
+  /* Points games save a new best the moment it is beaten, so leaving mid-game keeps it.
+     startBest is the best when the round began: it decides the "New best!" message. */
+  let startBest = 0;
+  const begin = (k) => { startBest = best.get(k); };
+  const record = (k, score) => { if (score > best.get(k)) best.set(k, score); hud(score, best.get(k)); };
+  const announce = (k, score) => document.dispatchEvent(new CustomEvent("arcade:best", { detail: { game: k, score } }));
+  const finish = (k, score) => { record(k, score); const isNew = score > startBest; if (isNew) announce(k, score); return isNew; };
   /* one scoreboard shared by all four games */
   function board(cur) {
     document.querySelectorAll("#arcBoard li").forEach((li) => {
@@ -81,7 +89,7 @@
       body = [[7, 10], [6, 10], [5, 10], [4, 10]]; dir = [1, 0]; queue = [];
       score = 0; acc = 0; step = 0.13; running = false; paused = false; food = null; gold = null;
       food = free();
-      hud(0, best.get("snake"));
+      begin("snake"); hud(0, best.get("snake"));
       overlay("Snake", "Eat apples, grow longer, don't hit the walls or yourself. Golden apples are worth 5.", "Start", () => { running = true; });
     }
     function turn(dx, dy) {
@@ -92,16 +100,12 @@
     function over() {
       running = false;
       beep(140, 0.3, "sawtooth", 0.06);
-      const b = best.get("snake");
-      if (score > b) best.set("snake", score);
-      hud(score, Math.max(b, score));
-      overlay("Game over", `You scored ${score}.` + (score > b ? " New best!" : ""), "Play again", () => { reset(); hideOverlay(); running = true; });
+      const isNew = finish("snake", score);
+      overlay("Game over", `You scored ${score}.` + (isNew ? " New best!" : ""), "Play again", () => { reset(); hideOverlay(); running = true; });
     }
     function win() {
       running = false;
-      const b = best.get("snake");
-      if (score > b) best.set("snake", score);
-      hud(score, Math.max(b, score));
+      finish("snake", score);
       overlay("You filled the board!", `Perfect game: ${score} points.`, "Play again", start);
     }
     function start() { reset(); hideOverlay(); running = true; }
@@ -120,7 +124,7 @@
       } else if (same(head, gold)) {
         score += 5; gold = null; beep(990, 0.08); setTimeout(() => beep(1320, 0.08), 70);
       } else body.pop();
-      hud(score);
+      record("snake", score);
     }
     function frame(dt) {
       if (running && !paused) {
@@ -205,7 +209,7 @@
     function reset() {
       level = 1; score = 0; shots = 0; fx = []; shot = null; angle = -Math.PI / 2; running = false; paused = false;
       build(6); cur = pickColour(); next = pickColour();
-      hud(0, best.get("bubbles"));
+      begin("bubbles"); hud(0, best.get("bubbles"));
       overlay("Bubble Shooter", "Aim and shoot. Join 3 or more of the same colour to pop them, and drop everything hanging below.", "Start", () => { running = true; });
     }
     function fire() {
@@ -256,9 +260,9 @@
         if (shots >= Math.max(3, 7 - level)) { shots = 0; addRow(); }
       }
       while (grid.length && grid[grid.length - 1].every((v) => !v)) grid.pop();
-      hud(score);
+      record("bubbles", score);
       if (!grid.length) {
-        score += 100 * level; level++;
+        score += 100 * level; level++; record("bubbles", score);
         adv("🏁", "Board Cleared", "Cleared a whole Bubble Shooter board");
         build(5 + Math.min(level, 4)); cur = pickColour(); next = pickColour(); shots = 0;
         hud(score);
@@ -276,10 +280,8 @@
     function over() {
       running = false; shot = null;
       beep(150, 0.4, "sawtooth", 0.06);
-      const b = best.get("bubbles");
-      if (score > b) best.set("bubbles", score);
-      hud(score, Math.max(b, score));
-      overlay("The bubbles reached the line", `You scored ${score}.` + (score > b ? " New best!" : ""), "Play again", () => { reset(); hideOverlay(); running = true; });
+      const isNew = finish("bubbles", score);
+      overlay("The bubbles reached the line", `You scored ${score}.` + (isNew ? " New best!" : ""), "Play again", () => { reset(); hideOverlay(); running = true; });
     }
     function update(dt) {
       if (shot) {
@@ -380,7 +382,7 @@
       cells = [];
       for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) cells.push({ r, c, mine: false, n: 0, open: false, flag: false, shade: Math.random() });
       started = false; done = false; flags = 0; time = 0; flagMode = false; hover = null;
-      ui.alt.hidden = false; ui.alt.textContent = "🚩 Flag mode: off";
+      ui.alt.hidden = false; ui.alt.textContent = "🚩 Flag mode: off"; ui.alt.classList.remove("on");
       hud("0s", best.get("sweeper") ? best.get("sweeper") + "s" : "–");
       overlay("Bug Sweeper", `${MINES} bugs are hiding in the code. Numbers tell you how many bugs touch that square. Flag them all, open everything else.`, "Start", () => {});
     }
@@ -426,8 +428,9 @@
     }
     function win() {
       done = true;
+      time = Math.max(1, time);
       const b = best.get("sweeper");
-      if (!b || time < b) best.set("sweeper", time);
+      if (!b || time < b) { best.set("sweeper", time); announce("sweeper", time); }
       hud(time + "s", (!b || time < b ? time : b) + "s");
       adv("🐞", "Bug Hunter", "Cleared Bug Sweeper without hitting a bug", "challenge");
       overlay("Field cleared!", `Every bug found in ${time}s.` + (!b || time < b ? " New best!" : ""), "Play again", () => { reset(); hideOverlay(); });
@@ -496,6 +499,7 @@
         else if (cell.open) chord(cell);
         else open(cell);
       },
+      cancel() { clearTimeout(pressT); pressAt = null; },
       stop() { clearTimeout(pressT); },
     };
   })();
@@ -522,7 +526,7 @@
     function reset() {
       tiles = []; score = 0; animT = 1; running = false; won = false; pending = null; gen++;
       spawn(); spawn();
-      hud(0, best.get("blocks"));
+      begin("blocks"); hud(0, best.get("blocks"));
       overlay("Block 2048", "Slide the tiles. Two of the same merge into the next one: Bit → Nibble → Byte … all the way to Unicorn (2048).", "Start", () => { running = true; });
     }
     function move(dr, dc) {
@@ -555,7 +559,7 @@
       const myGen = gen;
       setTimeout(() => {
         if (myGen !== gen) return;             // a new game started meanwhile
-        tiles = tiles.filter((t) => !t.dead); spawn(); hud(score);
+        tiles = tiles.filter((t) => !t.dead); spawn(); record("blocks", score);
         animT = 1;
         if (stuck()) return over();
         if (pending) { const p = pending; pending = null; move(...p); }
@@ -570,10 +574,8 @@
     }
     function over() {
       running = false;
-      const b = best.get("blocks");
-      if (score > b) best.set("blocks", score);
-      hud(score, Math.max(b, score));
-      overlay("No moves left", `You scored ${score}.` + (score > b ? " New best!" : ""), "Play again", () => { reset(); hideOverlay(); running = true; });
+      const isNew = finish("blocks", score);
+      overlay("No moves left", `You scored ${score}.` + (isNew ? " New best!" : ""), "Play again", () => { reset(); hideOverlay(); running = true; });
     }
     const ease = (p) => 1 - (1 - p) * (1 - p);
     function draw(dt) {
@@ -628,6 +630,7 @@
     setSize(...game.size);
     game.reset();
   }
+  let visible = false;
   document.querySelectorAll(".arc-card").forEach((b) => b.addEventListener("click", () => { load(b.dataset.game); focused = true; track(b.dataset.game); }));
   function showPaused(p) { ui.pause.textContent = p ? "▶ Resume" : "⏸ Pause"; ui.pause.classList.toggle("on", !!p); ui.pause.setAttribute("aria-pressed", p ? "true" : "false"); }
   function setPause(on) { if (!game || !game.pause) return; showPaused(game.pause(on)); }
@@ -643,17 +646,20 @@
   canvas.addEventListener("pointerdown", (e) => { focused = true; try { canvas.setPointerCapture(e.pointerId); } catch (_) {} game.down && game.down(...local(e), e); });
   canvas.addEventListener("pointermove", (e) => game.move && game.move(...local(e), e));
   canvas.addEventListener("pointerup", (e) => game.up && game.up(...local(e), e));
+  canvas.addEventListener("pointercancel", () => game.cancel && game.cancel());
   canvas.addEventListener("contextmenu", (e) => e.preventDefault());
-  // keys go to the game only while you're playing it (so the guitar and hotbar keys keep working elsewhere)
+  // keys go to the game only while you're playing it (so the guitar keys and page scrolling keep working elsewhere)
   document.addEventListener("pointerdown", (e) => { if (!e.target.closest("#arcade")) focused = false; });
   window.addEventListener("keydown", (e) => {
-    if (!focused || !game || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!focused || !visible || !game || e.ctrlKey || e.metaKey || e.altKey) return;
+    // while a Start or Play again card is up, Space and Enter belong to its button
+    if (!ui.ov.hidden && (e.key === " " || e.key === "Enter")) return;
     if (/INPUT|TEXTAREA/.test((e.target && e.target.tagName) || "")) return;
     if ((e.key === "p" || e.key === "P") && game.pause) { setPause(); e.preventDefault(); e.stopImmediatePropagation(); return; }
     if (game.key(e)) { e.preventDefault(); e.stopImmediatePropagation(); }
   }, true);
 
-  let last = performance.now(), visible = false;
+  let last = performance.now();
   new IntersectionObserver((en) => { visible = en[0].isIntersecting; if (!visible) setPause(true); }).observe($("#arcade"));
   (function loop(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;

@@ -588,12 +588,13 @@ h1, h2, h3 { font-variation-settings: "opsz" 96; }
 
 /* HUD readout: pointer coordinates, current section, progress */
 .hud {
-  position: fixed; left: 16px; bottom: 14px; z-index: 5; display: flex; gap: 14px; pointer-events: none;
+  position: fixed; left: 10px; bottom: 18px; z-index: 5; display: flex; gap: 14px; pointer-events: none;
+  writing-mode: vertical-rl; transform: rotate(180deg); white-space: pre;
   font: 500 .7rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(148,163,184,.7);
 }
 .hud b { color: var(--accent); font-weight: 500; }
-.hud span + span::before { content: "/"; margin-right: 14px; color: rgba(148,163,184,.35); }
-@media (max-width: 1100px) { .hud { display: none; } }
+.hud span + span::before { content: "/"; margin-block-end: 14px; color: rgba(148,163,184,.35); }
+@media (max-width: 1240px) { .hud { display: none; } }
 
 /* the trace: one line through every section, filled as you scroll */
 main { position: relative; }
@@ -618,7 +619,7 @@ main { position: relative; }
 .annot { position: absolute; z-index: 1; font: 500 .7rem/1.35 var(--mono); color: var(--muted); letter-spacing: .04em; padding-left: 12px; border-left: 1px solid rgba(125,211,252,.4); }
 .annot b { display: block; color: var(--accent); letter-spacing: .18em; font-weight: 600; }
 .annot small { font-size: inherit; }
-.annot-a { left: 2%; top: 16%; }
+.annot-a { left: 2%; top: 4%; }
 .annot-b { right: 0; bottom: 22%; text-align: right; padding: 0 12px 0 0; border-left: 0; border-right: 1px solid rgba(125,211,252,.4); }
 .annot-a::before { content: ""; position: absolute; left: -1px; top: 100%; width: 70px; height: 1px; background: linear-gradient(90deg, rgba(125,211,252,.4), transparent); transform-origin: left; transform: rotate(28deg); }
 .dim { position: absolute; right: 6%; top: 14%; bottom: 6%; width: 1px; background: rgba(125,211,252,.22); }
