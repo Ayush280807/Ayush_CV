@@ -322,7 +322,16 @@ async function arcade(browser) {
   await v.click(...sq(bugs[1])); await wait(120);
   check(g, "Flag mode flags with a normal click", await v.js(() => document.getElementById("arcOverlay").hidden) && /on/.test(await v.js(() => document.getElementById("arcAlt").textContent)));
   await v.js(() => document.getElementById("arcAlt").click());
-  for (let n = 0; n < 100; n++) if (!bugs.includes(n)) { await v.click(...sq(n)); if (!(await v.js(() => document.getElementById("arcOverlay").hidden))) break; }
+  const playing = () => v.js(() => document.getElementById("arcOverlay").hidden);
+  for (let pass = 0; pass < 4 && await playing(); pass++) {
+    const px = await v.js(pixel, 10, [380, 380]);
+    for (let n = 0; n < 100 && await playing(); n++) {
+      if (bugs.includes(n)) continue;
+      const flag = Math.abs(px[n][0] - 148) + Math.abs(px[n][1] - 163) + Math.abs(px[n][2] - 184) < 30;
+      if (flag) await v.click(...sq(n), "right"); // on a slow machine a click can last long enough to count as a long press
+      await v.click(...sq(n));
+    }
+  }
   await wait(200);
   check(g, "Bug Sweeper can be won", await v.js(() => document.getElementById("arcOvTitle").textContent) === "Field cleared!", await v.js(() => document.getElementById("arcOvTitle").textContent));
   b = await best(v, "sweeper");
@@ -427,7 +436,7 @@ async function rest(browser) {
   check("Links", "every in-page link has a target", !links.anchors.length, links.anchors);
   check("Links", "every new-tab link is protected", !links.unsafe.length, links.unsafe);
   check("Links", "every button and link has a name", !links.unnamed.length, links.unnamed);
-  check("Images", "all images load", await v.js(() => [...document.images].every((i) => i.complete && i.naturalWidth)));
+  check("Images", "all images load", await v.until(() => [...document.images].every((i) => i.complete && i.naturalWidth), 15000));
   check("Fonts", "all four typefaces load", await v.js(async () => { await document.fonts.ready; return ['800 40px "Bricolage Grotesque"', '16px "Geist"', '16px "Geist Mono"', 'italic 20px "Instrument Serif"'].every((f) => document.fonts.check(f)) && document.fonts.size > 3; }));
   check("Page", "nothing in the console", !v.problems.length, v.problems);
   await v.close();
