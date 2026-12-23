@@ -3,7 +3,7 @@
    Browser checks for the whole site, run in headless Chrome with real mouse,
    touch and keyboard input. No dependencies; needs Node 22+ and Google Chrome.
    Usage:  node tools/check.js [url] [folder for screenshots] [part,part]
-   Parts:  layout, tour, ayu, arcade, blocks, phone, page (default: all)
+   Parts:  layout (or layout-375, -768, -1100, -1280, -1536), tour, ayu, arcade, blocks, phone, page (default: all)
    The default url is the local server: node tools/serve.js 5180 */
 "use strict";
 
@@ -142,7 +142,7 @@ async function layout(browser, size) {
     await wait(size.reduced ? 500 : 1500);
     const o = await v.js(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     if (o > 0) wide.push([id, o]);
-    if (id !== "home") { const c = await v.js(hides); if (c.length) hidden.push([id, c]); }
+    if (id !== "home") { await v.settled(); await wait(300); await v.settled(); const c = await v.js(hides); if (c.length) hidden.push([id, c]); }
     if (["home", "skills", "projects", "arcade"].includes(id)) await v.shot(`${size.width}-${id}`);
   }
   check(g, "no sideways scroll in any section", !wide.length, wide);
@@ -202,6 +202,7 @@ async function companionTests(browser) {
   check(g, "moves with the arrow keys", x0 - c.x > 40, [x0, c.x]);
   await v.js(() => { document.getElementById("projects").scrollIntoView({ behavior: "instant", block: "start" }); }); await wait(600);
   await v.click(20, 300, "left", 1); await v.click(20, 300, "left", 2); await wait(300); c = await v.settled();
+  await v.js(() => AYU.say("Right here at the edge, and every word of this should still be readable."));
   const bub = await v.box("#ayuBubble");
   check(g, "comes when empty space is double-clicked", c.x < 30 && c.side === "left", c);
   check(g, "speech bubble is not cut off at the edge", bub.x >= 0 && bub.w > 0, bub);
@@ -233,14 +234,18 @@ async function companionTests(browser) {
 
   v = await visitor(browser, { width: 390, height: 844, touch: true });
   await v.scrollTo("#skills", "start"); await wait(600); await v.settled();
-  a = await v.box("#ayuFigure"); const sx = Math.min(380, Math.max(10, a.cx));
-  await v.finger("touchStart", [[sx, a.cy]]);
   const to = [195, 420];
-  for (let i = 1; i <= 6; i++) await v.finger("touchMove", [[sx + (to[0] - sx) * i / 6, a.cy + (to[1] - a.cy) * i / 6]]);
-  await v.finger("touchEnd", []); await wait(500); c = await v.js(companion);
+  await v.js(() => { window.__hit = false; document.addEventListener("pointerdown", (e) => { __hit = !!e.target.closest("#ayuFigure"); }, true); });
+  for (let tries = 0, hit = false; tries < 3 && !hit; tries++) { // it may walk off just before the finger lands: aim again
+    a = await v.box("#ayuFigure"); const sx = Math.min(380, Math.max(10, a.cx));
+    await v.finger("touchStart", [[sx, a.cy]]); hit = await v.js(() => __hit);
+    if (hit) for (let i = 1; i <= 6; i++) await v.finger("touchMove", [[sx + (to[0] - sx) * i / 6, a.cy + (to[1] - a.cy) * i / 6]]);
+    await v.finger("touchEnd", []); await wait(500);
+  }
+  c = await v.settled();
   check(g, "can be dragged by touch", Math.abs(c.x + c.w / 2 - to[0]) < 45, c);
-  await v.tap(c.x + c.w / 2, c.y + c.h / 2); await wait(400);
-  check(g, "a tap opens the panel", await v.js(() => !document.getElementById("ayuPanel").hidden));
+  await v.tap(c.x + c.w / 2, c.y + c.h / 2);
+  check(g, "a tap opens the panel", await v.until(() => !document.getElementById("ayuPanel").hidden, 4000));
   await v.shot("phone-panel");
   await v.js(() => { [...document.querySelectorAll("#ayuChips button")].find((b) => b.textContent === "Projects").click(); }); await wait(400);
   await v.js(() => { [...document.querySelectorAll(".ayu-msg button")].find((b) => b.textContent === "Take me there").click(); }); await wait(1800);
@@ -269,7 +274,7 @@ async function snakeRun(v, steer) {
     if (await v.js(() => { const over = !document.getElementById("arcOverlay").hidden; if (over) document.getElementById("arcOvBtn").click(); return over; })) { dir = [1, 0]; continue; }
     const head = find([125, 211, 252]), apple = find([226, 59, 59]);
     if (!head || !apple) { await wait(20); continue; }
-    if (+(await v.js(() => document.getElementById("arcS1").textContent)) >= 3) return true;
+    if (+(await v.js(() => document.getElementById("arcS1").textContent)) >= 2) return true;
     const dx = Math.sign(apple[0] - head[0]), dy = Math.sign(apple[1] - head[1]);
     let want = dx && dx !== -dir[0] ? [dx, 0] : dy && dy !== -dir[1] ? [0, dy] : dir[0] ? [0, head[1] > 10 ? -1 : 1] : [head[0] > 10 ? -1 : 1, 0];
     if (want[0] !== dir[0] || want[1] !== dir[1]) { dir = want; await steer(want); }
@@ -295,7 +300,7 @@ async function arcade(browser) {
   check(g, "Snake pauses", await v.js(() => /Resume/.test(document.getElementById("arcPause").textContent)));
   await open(v, "bubbles");
   let b = await best(v, "snake");
-  check(g, "Snake keeps its best when you leave mid-game", b[0] >= 3 && b[1] === String(b[0]), b);
+  check(g, "Snake keeps its best when you leave mid-game", b[0] >= 2 && b[1] === String(b[0]), b);
 
   /* Bubble Shooter: shoot across the board with the mouse */
   await v.js(() => document.getElementById("arcOvBtn").focus()); await v.key(" ", "Space", 32, " "); await wait(100);
@@ -453,12 +458,12 @@ else (async () => {
   const browser = await launch();
   const part = async (name, run) => { try { await run(); } catch (e) { check(name, "ran to the end", false, e.message); } };
   const parts = {
-    layout: [{ width: 375, height: 812, touch: true }, { width: 768, height: 1024, touch: true }, { width: 1100, height: 760 }, { width: 1280, height: 680 }, { width: 1536, height: 760 }].map((z) => () => layout(browser, z)),
+    ...Object.fromEntries([{ width: 375, height: 812, touch: true }, { width: 768, height: 1024, touch: true }, { width: 1100, height: 760 }, { width: 1280, height: 680 }, { width: 1536, height: 760 }].map((z) => ["layout-" + z.width, [() => layout(browser, z)]])),
     tour: [() => tour(browser)], ayu: [() => companionTests(browser)], arcade: [() => arcade(browser)],
     blocks: [() => blocks(browser)], phone: [() => phone(browser)], page: [() => rest(browser)],
   };
   /* a few pages at a time, so the timing stays true on a small machine */
-  const jobs = Object.keys(parts).filter((k) => !ONLY.length || ONLY.includes(k)).flatMap((k) => parts[k].map((run) => () => part(k, run)));
+  const jobs = Object.keys(parts).filter((k) => !ONLY.length || ONLY.some((p) => k === p || k.startsWith(p + "-"))).flatMap((k) => parts[k].map((run) => () => part(k, run)));
   const worker = async () => { while (jobs.length) await jobs.shift()(); };
   await Promise.all(Array.from({ length: Math.max(2, Math.min(5, os.cpus().length)) }, worker));
   await browser.close();

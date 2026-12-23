@@ -578,6 +578,9 @@
   }
 
   function onArrive() {
+    /* the page may have scrolled during the run: is this spot still free? */
+    clearTimeout(scrollT);
+    scrollT = setTimeout(checkClear, 160);
     setExpr("smile", 600);
     if (!reduce.matches && !tucked && Math.random() < 0.35 && !gesture) play(Math.random() < 0.5 ? "hop" : "wave");
   }
@@ -608,6 +611,7 @@
         pos.y = clamp(from.bottom - layout.h, headerH(), window.innerHeight - layout.h);
         host.style.transform = "translate(" + pos.x + "px," + pos.y + "px)";
         goSpot(side, layout.mode === "side" ? "mid" : "bottom", true);
+        if (reading()) followCard(lastHoverEl);
       } else goSpot(side, vert, prev === next);
     }
     placePanel();
@@ -683,7 +687,7 @@
   /* every so often, stretch the legs */
   (function wander() {
     setTimeout(function () {
-      if (!document.hidden && mode !== "hero" && !tour.active && bubble.hidden && panel.hidden && runSpeed === 0 && !parked()) roam();
+      if (!document.hidden && mode !== "hero" && !tour.active && bubble.hidden && panel.hidden && runSpeed === 0 && !parked() && !reading()) roam();
       wander();
     }, 14000 + Math.random() * 12000);
   })();
@@ -896,10 +900,20 @@
     fitBubble();
     kick();
   }
+  /* the mouse is on a card: stay beside it instead of wandering off */
+  var CARDS = ".zz, .glass, .arc-card, .h-card, .cert";
+  function reading() { return !!(lastHoverEl && document.contains(lastHoverEl) && lastHoverEl.closest(CARDS)); }
+  var followT = 0;
   function followCard(el) {
+    clearTimeout(followT);
     if (mode === "hero" || tour.active || parked() || drag || !bubble.hidden && persistent) return;
-    var card = el.closest(".zz, .glass, .arc-card, .h-card, .cert");
-    if (!card || now() - lastFollow < 1400) return;
+    var card = el.closest(CARDS);
+    if (!card) return;
+    var pause = 1400 - (now() - lastFollow);
+    if (pause > 0) {
+      followT = setTimeout(function () { if (lastHoverEl === el) followCard(el); }, pause);
+      return;
+    }
     var r = card.getBoundingClientRect();
     var y = clamp(r.top + Math.min(40, r.height / 4), headerH() + 18, window.innerHeight - layout.h - 10);
     var sd = r.left + r.width / 2 < window.innerWidth / 2 ? "left" : "right";
@@ -990,7 +1004,7 @@
   var currentSection = "home";
   document.addEventListener("site:section", function (e) {
     currentSection = e.detail.id;
-    if (Math.random() < 0.6 && !parked()) setTimeout(function () { if (bubble.hidden || !persistent) roam(); }, 300);
+    if (Math.random() < 0.6 && !parked()) setTimeout(function () { if (!parked() && !reading() && (bubble.hidden || !persistent)) roam(); }, 300);
     clearTimeout(dwellT);
     var id = currentSection;
     dwellT = setTimeout(function () {
